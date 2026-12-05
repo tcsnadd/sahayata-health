@@ -1,0 +1,100 @@
+{
+  "kendras": [
+    {
+      "id": "PMBJP00102",
+      "name": "Pradhan Mantri Bhartiya Janaushadhi Kendra - Indiranagar",
+      "city": "Bengaluru",
+      "address": "100 Feet Road, Indiranagar, Bengaluru 560038",
+      "lat": 12.9784,
+      "lon": 77.6408,
+      "open_hours": "08:00 - 21:30"
+    },
+    {
+      "id": "PMBJP00214",
+      "name": "Pradhan Mantri Bhartiya Janaushadhi Kendra - Jayanagar",
+      "city": "Bengaluru",
+      "address": "4th Block, Jayanagar, Bengaluru 560011",
+      "lat": 12.9250,
+      "lon": 77.5938,
+      "open_hours": "08:30 - 21:00"
+    },
+    {
+      "id": "PMBJP00309",
+      "name": "Pradhan Mantri Bhartiya Janaushadhi Kendra - Jubilee Hills",
+      "city": "Hyderabad",
+      "address": "Road No. 36, Jubilee Hills, Hyderabad 500033",
+      "lat": 17.4319,
+      "lon": 78.4071,
+      "open_hours": "08:00 - 22:00"
+    },
+    {
+      "id": "PMBJP00418",
+      "name": "Pradhan Mantri Bhartiya Janaushadhi Kendra - AIIMS Gate",
+      "city": "New Delhi",
+      "address": "Ansari Nagar East, Near AIIMS Gate 1, New Delhi 110029",
+      "lat": 28.5672,
+      "lon": 77.2100,
+      "open_hours": "24 Hours"
+    }
+  ],
+  "pmjay_hospitals": [
+    {
+      "hospital_id": "HOSP-BLR-01",
+      "name": "Victoria Hospital (PM-JAY Empanelled)",
+      "city": "Bengaluru",
+      "specialties": ["Cataract", "General Surgery", "Orthopedics", "Cardiology"],
+      "lat": 12.9634,
+      "lon": 77.5736
+    },
+    {
+      "hospital_id": "HOSP-BLR-02",
+      "name": "Sri Jayadeva Institute of Cardiovascular Sciences (PM-JAY)",
+      "city": "Bengaluru",
+      "specialties": ["Angioplasty", "CABG", "Cardiology"],
+      "lat": 12.9189,
+      "lon": 77.5993
+    },
+    {
+      "hospital_id": "HOSP-HYD-01",
+      "name": "NIMS - Nizam's Institute of Medical Sciences (PM-JAY)",
+      "city": "Hyderabad",
+      "specialties": ["Cardiology", "Oncology", "Nephrology", "Orthopedics"],
+      "lat": 17.4220,
+      "lon": 78.4521
+    },
+    {
+      "hospital_id": "HOSP-DEL-01",
+      "name": "Safdarjung Hospital (PM-JAY & Vay Vandana)",
+      "city": "New Delhi",
+      "specialties": ["General Surgery", "Orthopedics", "Cardiology", "Obstetrics"],
+      "lat": 28.5681,
+      "lon": 77.2058
+    }
+  ],
+  "ngos": [
+    {
+      "ngo_id": "NGO-BLR-KARUNA",
+      "name": "Karuna Health Trust",
+      "city": "Bengaluru",
+      "sla_hours": 4,
+      "focus": ["PM-JAY Pre-Auth", "Senior 70+ Vay Vandana", "Surgery Subsidy"],
+      "contact_channel": "helpdesk@karunahealthtrust.org"
+    },
+    {
+      "ngo_id": "NGO-HYD-SEVA",
+      "name": "Arogya Seva Foundation",
+      "city": "Hyderabad",
+      "sla_hours": 3,
+      "focus": ["Cashless Rescue", "Cardiac & Dialysis Aid", "BPL Navigation"],
+      "contact_channel": "rescue@arogyaseva.org"
+    },
+    {
+      "ngo_id": "NGO-DEL-SAHAYOG",
+      "name": "Jan Sahayog Medical Aid Society",
+      "city": "New Delhi",
+      "sla_hours": 4,
+      "focus": ["TPA Appeals", "Oncology & Trauma Aid", "Generic Access"],
+      "contact_channel": "support@jansahayog.org"
+    }
+  ]
+}

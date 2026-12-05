@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SahayataHealth — Multilingual Voice Healthcare Financial Protection</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold' font-size='30'%3ES%2B%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #334155;
+      --border: #cbd5e1;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid #0f766e;
+      outline-offset: 2px;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, #eef6f5 0%, var(--bg) 280px);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #0d9488);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .brand h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+    .brand p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 5px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      flex-wrap: wrap;
+    }
+
+    .pill-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 6px 0 8px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .pill-btn.view-active {
+      background: #0f172a;
+      color: #fff;
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* Split Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .workspace-grid.patient-only { grid-template-columns: 1fr; }
+    .workspace-grid.patient-only .ngo-panel { display: none; }
+    .workspace-grid.ngo-only { grid-template-columns: 1fr; }
+    .workspace-grid.ngo-only .patient-panel { display: none; }
+
+    @media (max-width: 980px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    /* Voice Panel */
+    .voice-top {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 680px) {
+      .voice-top { grid-template-columns: 1fr; }
+    }
+
+    .voice-controls {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
+
+    .status-pill.listening { background: var(--primary-soft); border-color: #5eead4; color: var(--primary-dark); }
+    .status-pill.listening .status-dot { background: var(--primary); animation: pulse 1.3s infinite; }
+
+    .status-pill.speaking { background: var(--accent-soft); border-color: #93c5fd; color: #1e40af; }
+    .status-pill.speaking .status-dot { background: var(--accent); animation: pulse 0.9s infinite; }
+
+    .status-pill.interrupted { background: var(--danger-soft); border-color: #fca5a5; color: #991b1b; }
+    .status-pill.interrupted .status-dot { background: var(--danger); }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .mic-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Live 16kHz Mic Volume Bar */
+    .mic-meter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+
+    .mic-meter-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .mic-meter-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mic-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #0f766e);
+      border-radius: 999px;
+      transition: width 0.06s linear;
+    }
+
+    .mic-meter-fill.barge {
+      background: linear-gradient(90deg, #f59e0b, #dc2626);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-purple:hover:not(:disabled) { background: #5b21b6; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-secondary { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: #eef2f7; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+
+    /* Latency Meter */
+    .latency-box {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .latency-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .latency-readout {
+      font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #5eead4;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .latency-sub {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .voice-hints {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .hint-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .hint-chip:hover { border-color: var(--primary); color: var(--primary-dark); }
+
+    /* Agent Activity Log */
+    .agent-activity-box {
+      margin-top: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .agent-activity-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .agent-activity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .agent-activity-count { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+
+    .agent-activity-list {
+      max-height: 86px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.79rem;
+    }
+
+    .agent-call-item { padding: 3px 0; border-bottom: 1px dashed var(--border); }
+    .agent-call-item:last-child { border-bottom: none; }
+
+    .transcript-log {
+      margin-top: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 0.85rem;
+    }
+
+    .log-entry { margin-bottom: 5px; }
+    .log-entry:last-child { margin-bottom: 0; }
+    .log-role { font-weight: 700; margin-right: 6px; }
+    .log-role.user { color: var(--primary-dark); }
+    .log-role.assistant { color: var(--accent); }
+    .log-role.system { color: var(--muted); }
+
+    /* Tabs */
+    .tabs-header {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    textarea, input[type="text"], input[type="number"], select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    textarea { min-height: 86px; resize: vertical; }
+
+    .inline-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .result-box {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 13px;
+      display: none;
+    }
+    .result-box.visible { display: block; }
+
+    .pii-banner {
+      background: var(--success-soft);
+      border: 1px solid #86efac;
+      color: var(--success);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    .vay-banner {
+      background: var(--purple-soft);
+      border: 1px solid #c4b5fd;
+      color: #4c1d95;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.83rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .safety-block {
+      background: var(--danger-soft);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    .masked-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      background: #fff;
+      border: 1px dashed #86efac;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-top: 6px;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .metric-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .metric-label { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .metric-value { font-size: 1.08rem; font-weight: 800; margin-top: 2px; }
+    .metric-value.savings { color: var(--success); }
+    .metric-value.overcharge { color: var(--danger); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      margin-top: 10px;
+    }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; font-size: 0.74rem; text-transform: uppercase; color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge-pill.danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-pill.purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-pill.blue { background: var(--accent-soft); color: var(--accent); }
+
+    .letter-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      margin-top: 8px;
+    }
+
+    .consent-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    /* NGO Dashboard */
+    .ngo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .case-card {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .case-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .case-flags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+    .case-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">S+</div>
+        <div>
+          <h1>SahayataHealth</h1>
+          <p>Multilingual Voice-First Medical Debt Protection, PM-JAY Audit &amp; Jan Aushadhi Savings</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="pill-group" role="group" aria-label="View mode">
+          <button class="pill-btn" data-view="patient" aria-pressed="false" type="button">Patient Mobile View</button>
+          <button class="pill-btn" data-view="ngo" aria-pressed="false" type="button">Helpdesk &amp; NGO Dashboard</button>
+          <button class="pill-btn view-active" data-view="split" aria-pressed="true" type="button">● Split-Screen Demo</button>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Language selector">
+          <span class="pill-label">Language:</span>
+          <button class="pill-btn active" data-lang="English" aria-pressed="true" type="button">English</button>
+          <button class="pill-btn" data-lang="Hindi" aria-pressed="false" type="button">हिंदी</button>
+          <button class="pill-btn" data-lang="Telugu" aria-pressed="false" type="button">తెలుగు</button>
+          <button class="pill-btn" data-lang="Kannada" aria-pressed="false" type="button">ಕನ್ನಡ</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Non-Advisory Disclaimer Banner -->
+    <div class="disclaimer" role="note" aria-label="Medical and Insurance Disclaimer">
+      <span aria-hidden="true">⚠️</span>
+      <div>
+        <strong>Non-Advisory Medical &amp; Insurance Disclaimer:</strong>
+        SahayataHealth provides informational price benchmarks (Ayushman Bharat PM-JAY, Vay Vandana 70+, &amp; Jan Aushadhi) and IRDAI 2024 TPA checklists only. It never diagnoses or prescribes; emergencies route to 108/ER and blurred OCR lines require pharmacist verification.
+      </div>
+    </div>
+
+    <main id="workspace-grid" class="workspace-grid">
+      <!-- LEFT: PATIENT MOBILE WEB APP -->
+      <div class="patient-panel">
+        <!-- Live Voice Panel + Latency Meter -->
+        <section class="card" aria-labelledby="voice-heading">
+          <div class="voice-top">
+            <div class="voice-controls">
+              <div>
+                <div class="status-row">
+                  <h2 id="voice-heading" style="margin:0; font-size:1.08rem;">Live Voice Assistant (16kHz PCM)</h2>
+                  <div id="voice-status" class="status-pill" role="status" aria-live="polite">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span id="voice-status-text">Idle</span>
+                  </div>
+                </div>
+                <p style="margin:5px 0 0; font-size:0.83rem; color:var(--muted);">
+                  Speak in Telugu, Hindi, Kannada, or English. Start speaking mid-sentence for instant barge-in cutoff.
+                </p>
+              </div>
+
+              <div class="mic-actions">
+                <button id="mic-toggle-btn" class="btn btn-primary" type="button">🎙️ Start Mic</button>
+                <button id="barge-in-btn" class="btn btn-secondary" type="button" disabled>✋ Interrupt / Barge-In</button>
+              </div>
+
+              <div class="mic-meter-wrap" aria-label="16kHz Microphone Audio Stream Level">
+                <span id="mic-rms-label" class="mic-meter-label">16kHz PCM: Idle</span>
+                <div class="mic-meter-track">
+                  <div id="mic-meter-fill" class="mic-meter-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="latency-box" aria-live="polite">
+              <div class="latency-title">Live Telemetry (Voice TTFT • Audit • Barge-In)</div>
+              <div id="latency-meter" class="latency-readout">Response Latency: --- ms</div>
+              <div class="latency-sub">
+                <span id="audit-telemetry">Audit: -- s</span>
+                <span id="ws-conn-state">WebSocket: Disconnected</span>
+                <span id="barge-count-note">Barge-In: READY (0)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="voice-hints">
+            <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">Try asking:</span>
+            <button class="hint-chip" type="button" data-prompt="What is the PM-JAY rate for cataract surgery versus private hospitals?">
+              "Cataract PM-JAY rate?"
+            </button>
+            <button class="hint-chip" type="button" data-prompt="యాంజియోప్లాస్టీకి పీఎం-జేఏవై రేటు ఎంత?">
+              "యాంజియోప్లాస్టీ రేటు?" (TE)
+            </button>
+            <button class="hint-chip" type="button" data-prompt="ऑगमेंटिन 625 और पैन-डी का जन औषधि विकल्प क्या है?">
+              "Augmentin 625 जन औषधि?" (HI)
+            </button>
+            <button class="hint-chip" type="button" data-prompt="72 ವರ್ಷದ ರೋಗಿಗೆ ವಯ ವಂದನಾ ಯೋಜನೆ ಸಿಗುತ್ತದೆಯೇ?">
+              "72yr ವಯ ವಂದನಾ?" (KN)
+            </button>
+          </div>
+
+          <div class="agent-activity-box" aria-live="polite">
+            <div class="agent-activity-header">
+              <span class="agent-activity-badge">⚡ Agent Activity Log</span>
+              <span id="agent-call-count" class="agent-activity-count">0 tool calls</span>
+            </div>
+            <div id="agent-activity-list" class="agent-activity-list">
+              <div class="agent-call-item" style="color: var(--muted);">
+                Waiting for live agent tool calls (<code>lookup_pmjay_rate</code>, <code>lookup_jan_aushadhi</code>, <code>mask_patient_pii</code>, <code>find_nearest_kendras</code>, <code>decode_cashless_rescue</code>)...
+              </div>
+            </div>
+          </div>
+
+          <div id="transcript-log" class="transcript-log" aria-live="polite">
+            <div class="log-entry">
+              <span class="log-role system">System:</span>
+              <span>Click <strong>Start Mic</strong> to open the Gemini Live voice session on <code>/ws/voice</code>.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Demo Tabs -->
+        <section class="card" aria-label="Quick Healthcare Audit Tools">
+          <div class="tabs-header" role="tablist">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="bill-tab" type="button">
+              🏥 Check Surgery Bill / TPA Rejection
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="medicine-tab" type="button">
+              💊 Find Jan Aushadhi Generic
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="ocr-tab" type="button">
+              📷 Scan / Specimen OCR Gate
+            </button>
+          </div>
+
+          <!-- Tab A: Surgery Bill / TPA Rejection -->
+          <div id="bill-tab" class="tab-panel active" role="tabpanel">
+            <label for="bill-input" style="display:block; font-weight:700; font-size:0.88rem; margin-bottom:6px;">
+              Paste hospital quote, patient age, procedure, or TPA denial:
+            </label>
+            <textarea id="bill-input" placeholder="e.g., Age 72, ₹1,20,000 Cataract Surgery / Angioplasty quote..."></textarea>
+            <div class="inline-fields">
+              <input id="bill-city-input" type="text" value="Bengaluru" aria-label="Patient city" placeholder="City (e.g. Bengaluru, Hyderabad)" />
+              <input id="bill-age-input" type="number" min="0" max="120" aria-label="Patient age" placeholder="Patient Age (auto-detected if in text)" />
+            </div>
+            <div class="form-actions">
+              <button id="check-bill-btn" class="btn btn-primary" type="button">Analyze Bill &amp; Cashless Rescue</button>
+              <button id="sample-bill-btn" class="btn btn-secondary btn-sm" type="button">
+                Load ₹1,20,000 Cataract/Angioplasty + 72yr + Aadhaar
+              </button>
+              <button id="sample-sh8841-btn" class="btn btn-secondary btn-sm" type="button">
+                Load Case #SH-8841 (₹1.45L Cholecystectomy, Age 72)
+              </button>
+            </div>
+            <div id="bill-result" class="result-box" aria-live="polite"></div>
+          </div>
+
+          <!-- Tab B: Jan Aushadhi Generic -->
+          <div id="medicine-tab" class="tab-panel" role="tabpanel">
+            <label for="medicine-input" style="display:block; font-weight:700; font-size:0.88rem; margin-bottom:6px;">
+              Enter branded medicine(s), dosage, or prescription text:
+            </label>
+            <textarea id="medicine-input" placeholder="e.g., Augmentin 625, Pan-D (1-0-1)"></textarea>
+            <div class="form-actions">
+              <button id="check-medicine-btn" class="btn btn-primary" type="button">Find Jan Aushadhi + Kendras</button>
+              <button id="sample-medicine-btn" class="btn btn-secondary btn-sm" type="button">
+                Load Augmentin 625 + Pan-D Sample
+              </button>
+              <button id="sample-galvus-btn" class="btn btn-secondary btn-sm" type="button">
+                Load Galvus Met 50/500 + Glycomet GP 1
+              </button>
+            </div>
+            <div id="medicine-result" class="result-box" aria-live="polite"></div>
+          </div>
+
+          <!-- Tab C: Multimodal OCR + Confidence Gate -->
+          <div id="ocr-tab" class="tab-panel" role="tabpanel">
+            <label for="ocr-file-input" style="display:block; font-weight:700; font-size:0.88rem; margin-bottom:6px;">
+              Upload Prescription / Quote / TPA Image (in-memory only, zero disk save) or test Specimen OCR:
+            </label>
+            <input id="ocr-file-input" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" style="margin-bottom:10px;" />
+            <label for="ocr-specimen-input" style="display:block; font-weight:700; font-size:0.84rem; margin-bottom:4px;">Specimen OCR lines (optional):</label>
+            <textarea id="ocr-specimen-input" placeholder="Optional specimen OCR lines (e.g. Augmentin 625 1-0-1 [conf:0.94])"></textarea>
+            <div class="form-actions">
+              <button id="run-ocr-btn" class="btn btn-primary" type="button">Run In-Memory OCR &amp; Safety Gate</button>
+              <button id="sample-ocr-btn" class="btn btn-secondary btn-sm" type="button">
+                Load Specimen with Blurry Line (&lt; 0.75 Gate)
+              </button>
+            </div>
+            <div id="ocr-result" class="result-box" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: LIVE HELPDESK & NGO DOCTOR DASHBOARD -->
+      <aside class="ngo-panel">
+        <section class="card" aria-labelledby="ngo-heading">
+          <div class="ngo-header">
+            <div>
+              <h2 id="ngo-heading" style="margin:0; font-size:1.08rem;">Live Helpdesk &amp; NGO Dashboard</h2>
+              <p style="margin:2px 0 0; font-size:0.8rem; color:var(--muted);">
+                DPDP-masked cases • Live 3s sync • 1-Click Doctor Audit
+              </p>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button id="refresh-cases-btn" class="btn btn-secondary btn-sm" type="button">↻ Sync</button>
+              <button id="reset-demo-btn" class="btn btn-secondary btn-sm" type="button">↺ Demo Cases</button>
+            </div>
+          </div>
+
+          <div class="tabs-header" role="tablist" aria-label="NGO queue filters" style="margin-bottom:12px;">
+            <button class="tab-btn active ngo-subtab" role="tab" aria-selected="true" data-filter="all" type="button">NGO Doctor Queue</button>
+            <button class="tab-btn ngo-subtab" role="tab" aria-selected="false" data-filter="ayushman" type="button">Ayushman Desk</button>
+            <button class="tab-btn ngo-subtab" role="tab" aria-selected="false" data-filter="cashless" type="button">Cashless &amp; NGO</button>
+          </div>
+
+          <div id="ngo-cases-list" aria-live="polite">
+            <p style="font-size:0.85rem; color:var(--muted);">
+              No active cases yet. Audit a surgery bill on the left and click <strong>Consent: Auto-Link NGO</strong> to route a DPDP-masked packet here.
+            </p>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      // ---------- View Mode & Language ----------
+      let selectedLanguage = "English";
+      let ngoFilter = "all";
+      const workspaceGrid = document.getElementById("workspace-grid");
+
+      document.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-view]").forEach((b) => {
+            b.classList.remove("view-active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("view-active");
+          btn.setAttribute("aria-pressed", "true");
+          const v = btn.dataset.view;
+          workspaceGrid.className = "workspace-grid" + (v === "patient" ? " patient-only" : v === "ngo" ? " ngo-only" : "");
+        });
+      });
+
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-lang]").forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          selectedLanguage = btn.dataset.lang || "English";
+          appendTranscript("System", `Preferred voice language set to ${selectedLanguage}.`);
+        });
+      });
+
+      // ---------- Patient Tabs ----------
+      document.querySelectorAll(".patient-panel .tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".patient-panel .tab-btn").forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          document.querySelectorAll(".patient-panel .tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          const target = document.getElementById(btn.dataset.tab);
+          if (target) target.classList.add("active");
+        });
+      });
+
+      document.querySelectorAll(".ngo-subtab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".ngo-subtab").forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          ngoFilter = btn.dataset.filter || "all";
+          loadNgoCases();
+        });
+      });
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // ---------- Transcript & Agent Activity Log ----------
+      const transcriptLog = document.getElementById("transcript-log");
+      const agentActivityList = document.getElementById("agent-activity-list");
+      const agentCallCountEl = document.getElementById("agent-call-count");
+      let agentCallCount = 0;
+
+      function formatToolCall(toolName, args) {
+        const entries = Object.entries(args || {});
+        if (entries.length === 0) return `${toolName}()`;
+        if (entries.length === 1 && typeof entries[0][1] === "string") {
+          return `${toolName}('${entries[0][1]}')`;
+        }
+        return `${toolName}(${entries.map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(", ")})`;
+      }
+
+      function appendAgentToolCall(toolName, args) {
+        if (agentCallCount === 0) agentActivityList.innerHTML = "";
+        agentCallCount += 1;
+        agentCallCountEl.textContent = `${agentCallCount} tool call${agentCallCount === 1 ? "" : "s"}`;
+        const row = document.createElement("div");
+        row.className = "agent-call-item";
+        row.textContent = `Agent called: ${formatToolCall(toolName, args)}`;
+        agentActivityList.appendChild(row);
+        agentActivityList.scrollTop = agentActivityList.scrollHeight;
+      }
+
+      const activeStreamSpans = {};
+
+      function appendTranscript(role, text, streamChunk = false) {
+        if (streamChunk && activeStreamSpans[role]) {
+          activeStreamSpans[role].textContent += text;
+          transcriptLog.scrollTop = transcriptLog.scrollHeight;
+          return;
+        }
+        if (!streamChunk) {
+          delete activeStreamSpans["You"];
+          delete activeStreamSpans["SahayataHealth"];
+        }
+        const entry = document.createElement("div");
+        entry.className = "log-entry";
+        const roleSpan = document.createElement("span");
+        roleSpan.className = `log-role ${role.toLowerCase()}`;
+        roleSpan.textContent = `${role}:`;
+        const textSpan = document.createElement("span");
+        textSpan.textContent = text;
+        entry.appendChild(roleSpan);
+        entry.appendChild(document.createTextNode(" "));
+        entry.appendChild(textSpan);
+        transcriptLog.appendChild(entry);
+        if (streamChunk) activeStreamSpans[role] = textSpan;
+        transcriptLog.scrollTop = transcriptLog.scrollHeight;
+      }
+
+      // ---------- Voice WebSocket & Web Audio (16kHz In / 24kHz Out) ----------
+      const micBtn = document.getElementById("mic-toggle-btn");
+      const bargeInBtn = document.getElementById("barge-in-btn");
+      const statusPill = document.getElementById("voice-status");
+      const statusText = document.getElementById("voice-status-text");
+      const latencyMeter = document.getElementById("latency-meter");
+      const auditTelemetry = document.getElementById("audit-telemetry");
+      const wsConnState = document.getElementById("ws-conn-state");
+      const bargeCountNote = document.getElementById("barge-count-note");
+      const micMeterFill = document.getElementById("mic-meter-fill");
+      const micRmsLabel = document.getElementById("mic-rms-label");
+
+      const DOSAGE_I18N = {
+        English: { morning: "☀️ Morning", afternoon: "🌤️ Afternoon", night: "🌙 Night", fallback: "Confirm w/ Pharmacist" },
+        Hindi: { morning: "☀️ सुबह (Morning)", afternoon: "🌤️ दोपहर (Afternoon)", night: "🌙 रात (Night)", fallback: "फार्मासिस्ट से पुष्टि करें" },
+        Telugu: { morning: "☀️ ఉదయం (Morning)", afternoon: "🌤️ మధ్యాహ్నం (Afternoon)", night: "🌙 రాత్రి (Night)", fallback: "ఫార్మసిస్ట్‌తో నిర్ధారించండి" },
+        Kannada: { morning: "☀️ ಬೆಳಗ್ಗೆ (Morning)", afternoon: "🌤️ ಮಧ್ಯಾಹ್ನ (Afternoon)", night: "🌙 ರಾತ್ರಿ (Night)", fallback: "ಫಾರ್ಮಸಿಸ್ಟ್‌ನೊಂದಿಗೆ ದೃಢೀಕರಿಸಿ" },
+      };
+
+      function formatDosageCard(card) {
+        const t = DOSAGE_I18N[selectedLanguage] || DOSAGE_I18N.English;
+        if (!card) return t.fallback;
+        const parts = [];
+        if (card.morning) parts.push(t.morning);
+        if (card.afternoon) parts.push(t.afternoon);
+        if (card.night) parts.push(t.night);
+        return parts.length ? parts.join(" + ") : t.fallback;
+      }
+
+      function copyTextWithFeedback(btn, text) {
+        const done = () => {
+          const orig = btn.textContent;
+          btn.textContent = "✓ Copied!";
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {});
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      }
+
+      function printLetters(doctorLetter, groAppeal) {
+        const win = window.open("", "_blank", "width=760,height=640");
+        if (!win) return;
+        win.document.write(
+          `<!doctype html><html><head><title>SahayataHealth — Cashless Rescue Letters</title>` +
+          `<style>body{font-family:sans-serif;padding:24px;line-height:1.5;}pre{white-space:pre-wrap;border:1px solid #ccc;padding:14px;border-radius:8px;background:#f8fafc;}</style>` +
+          `</head><body><h2>SahayataHealth — Pre-Discharge Cashless Rescue Packet</h2>` +
+          `<h3>Treating Doctor Certificate of Medical Necessity</h3><pre>${escapeHtml(doctorLetter)}</pre>` +
+          `<h3>GRO / Insurance Ombudsman Escalation Appeal</h3><pre>${escapeHtml(groAppeal)}</pre>` +
+          `</body></html>`
+        );
+        win.document.close();
+        win.focus();
+        win.print();
+      }
+
+      let ws = null;
+      let isMicActive = false;
+      let isModelSpeaking = false;
+      let suppressIncomingAudio = false;
+      let captureCtx = null;
+      let playbackCtx = null;
+      let mediaStream = null;
+      let sourceNode = null;
+      let workletOrProcessor = null;
+      let nextPlayTime = 0;
+      const activeAudioSources = new Set();
+      let consecutiveLocalSpeechFrames = 0;
+      let bargeInCount = 0;
+      const LOCAL_BARGE_IN_RMS = 0.03;
+
+      function setVoiceStatus(mode, label) {
+        statusPill.className = "status-pill" + (mode ? ` ${mode}` : "");
+        statusText.textContent = label;
+      }
+
+      function stopAllPlayback(reasonLabel) {
+        for (const node of activeAudioSources) {
+          try { node.stop(); } catch (_) {}
+          try { node.disconnect(); } catch (_) {}
+        }
+        activeAudioSources.clear();
+        if (playbackCtx) nextPlayTime = playbackCtx.currentTime;
+        isModelSpeaking = false;
+        bargeInBtn.disabled = !isMicActive;
+        if (reasonLabel) {
+          bargeInCount += 1;
+          bargeCountNote.textContent = `Barge-In: ON (${bargeInCount})`;
+          setVoiceStatus("interrupted", reasonLabel);
+        }
+      }
+
+      function schedulePcm24kPlayback(arrayBuffer) {
+        if (suppressIncomingAudio || !playbackCtx) return;
+        const int16 = new Int16Array(arrayBuffer);
+        if (int16.length === 0) return;
+
+        const float32 = new Float32Array(int16.length);
+        for (let i = 0; i < int16.length; i++) float32[i] = int16[i] / 32768;
+
+        const audioBuffer = playbackCtx.createBuffer(1, float32.length, 24000);
+        audioBuffer.copyToChannel(float32, 0);
+
+        const src = playbackCtx.createBufferSource();
+        src.buffer = audioBuffer;
+        src.connect(playbackCtx.destination);
+
+        const now = playbackCtx.currentTime;
+        if (nextPlayTime < now) nextPlayTime = now + 0.02;
+        src.start(nextPlayTime);
+        nextPlayTime += audioBuffer.duration;
+
+        activeAudioSources.add(src);
+        isModelSpeaking = true;
+        bargeInBtn.disabled = false;
+        setVoiceStatus("speaking", "Speaking...");
+
+        src.onended = () => {
+          activeAudioSources.delete(src);
+          if (activeAudioSources.size === 0 && isModelSpeaking) {
+            isModelSpeaking = false;
+            if (isMicActive) setVoiceStatus("listening", "Listening...");
+          }
+        };
+      }
+
+      function downsampleTo16kInt16(float32Input, inputRate) {
+        if (inputRate === 16000) {
+          const out = new Int16Array(float32Input.length);
+          for (let i = 0; i < float32Input.length; i++) {
+            const c = Math.max(-1, Math.min(1, float32Input[i]));
+            out[i] = c < 0 ? c * 0x8000 : c * 0x7fff;
+          }
+          return out;
+        }
+        const ratio = inputRate / 16000;
+        const outLength = Math.floor(float32Input.length / ratio);
+        const out = new Int16Array(outLength);
+        for (let i = 0; i < outLength; i++) {
+          const idx = i * ratio;
+          const i0 = Math.floor(idx);
+          const i1 = Math.min(i0 + 1, float32Input.length - 1);
+          const frac = idx - i0;
+          const s = float32Input[i0] * (1 - frac) + float32Input[i1] * frac;
+          const c = Math.max(-1, Math.min(1, s));
+          out[i] = c < 0 ? c * 0x8000 : c * 0x7fff;
+        }
+        return out;
+      }
+
+      function computeFloatRms(float32) {
+        let sumSq = 0;
+        for (let i = 0; i < float32.length; i++) sumSq += float32[i] * float32[i];
+        return Math.sqrt(sumSq / (float32.length || 1));
+      }
+
+      function handleMicSamples(float32) {
+        if (!isMicActive) return;
+        const rms = computeFloatRms(float32);
+        const pct = Math.min(100, Math.round(rms * 450));
+        if (micMeterFill && micRmsLabel) {
+          micMeterFill.style.width = `${pct}%`;
+          micMeterFill.className = "mic-meter-fill" + (rms >= LOCAL_BARGE_IN_RMS ? " barge" : "");
+          micRmsLabel.textContent = `16kHz PCM: ${pct}%`;
+        }
+        if (!ws || ws.readyState !== WebSocket.OPEN) return;
+        if (rms >= LOCAL_BARGE_IN_RMS) {
+          consecutiveLocalSpeechFrames += 1;
+          if (isModelSpeaking && consecutiveLocalSpeechFrames >= 2) {
+            suppressIncomingAudio = true;
+            stopAllPlayback("Interrupted / Barge-In!");
+            ws.send(JSON.stringify({ type: "barge_in" }));
+          }
+        } else {
+          consecutiveLocalSpeechFrames = 0;
+        }
+        const pcm16 = downsampleTo16kInt16(float32, captureCtx.sampleRate);
+        if (pcm16.length > 0) ws.send(pcm16.buffer);
+      }
+
+      async function setupMicPipeline() {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        });
+        captureCtx = new (window.AudioContext || window.webkitAudioContext)();
+        playbackCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+        await captureCtx.resume();
+        await playbackCtx.resume();
+        nextPlayTime = playbackCtx.currentTime;
+
+        sourceNode = captureCtx.createMediaStreamSource(mediaStream);
+        const muteGain = captureCtx.createGain();
+        muteGain.gain.value = 0;
+
+        if (captureCtx.audioWorklet) {
+          const workletCode = `
+            class PcmCaptureProcessor extends AudioWorkletProcessor {
+              process(inputs) {
+                const input = inputs[0];
+                if (input && input[0] && input[0].length > 0) {
+                  this.port.postMessage(new Float32Array(input[0]));
+                }
+                return true;
+              }
+            }
+            registerProcessor("pcm-capture-processor", PcmCaptureProcessor);
+          `;
+          const blob = new Blob([workletCode], { type: "application/javascript" });
+          const workletUrl = URL.createObjectURL(blob);
+          try {
+            await captureCtx.audioWorklet.addModule(workletUrl);
+            const workletNode = new AudioWorkletNode(captureCtx, "pcm-capture-processor");
+            workletNode.port.onmessage = (evt) => handleMicSamples(evt.data);
+            sourceNode.connect(workletNode);
+            workletNode.connect(muteGain);
+            muteGain.connect(captureCtx.destination);
+            workletOrProcessor = workletNode;
+          } finally {
+            URL.revokeObjectURL(workletUrl);
+          }
+        } else {
+          const processor = captureCtx.createScriptProcessor(2048, 1, 1);
+          processor.onaudioprocess = (evt) => handleMicSamples(evt.inputBuffer.getChannelData(0));
+          sourceNode.connect(processor);
+          processor.connect(muteGain);
+          muteGain.connect(captureCtx.destination);
+          workletOrProcessor = processor;
+        }
+      }
+
+      function cleanupMicSession() {
+        isMicActive = false;
+        stopAllPlayback(null);
+        if (workletOrProcessor) { try { workletOrProcessor.disconnect(); } catch (_) {} workletOrProcessor = null; }
+        if (sourceNode) { try { sourceNode.disconnect(); } catch (_) {} sourceNode = null; }
+        if (mediaStream) { mediaStream.getTracks().forEach((t) => t.stop()); mediaStream = null; }
+        if (captureCtx) { captureCtx.close().catch(() => {}); captureCtx = null; }
+        if (playbackCtx) { playbackCtx.close().catch(() => {}); playbackCtx = null; }
+        if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) ws.close();
+        ws = null;
+        micBtn.textContent = "🎙️ Start Mic";
+        micBtn.className = "btn btn-primary";
+        bargeInBtn.disabled = true;
+        wsConnState.textContent = "WebSocket: Disconnected";
+        if (micMeterFill && micRmsLabel) {
+          micMeterFill.style.width = "0%";
+          micMeterFill.className = "mic-meter-fill";
+          micRmsLabel.textContent = "16kHz PCM: Idle";
+        }
+        setVoiceStatus("", "Idle");
+      }
+
+      async function startMicSession() {
+        try {
+          micBtn.disabled = true;
+          setVoiceStatus("listening", "Connecting...");
+          await setupMicPipeline();
+
+          const proto = location.protocol === "https:" ? "wss:" : "ws:";
+          ws = new WebSocket(`${proto}//${location.host}/ws/voice?lang=${encodeURIComponent(selectedLanguage)}`);
+          ws.binaryType = "arraybuffer";
+
+          ws.onopen = () => {
+            wsConnState.textContent = "WebSocket: Connected";
+            isMicActive = true;
+            suppressIncomingAudio = false;
+            micBtn.disabled = false;
+            micBtn.textContent = "⏹️ Stop Mic";
+            micBtn.className = "btn btn-danger";
+            bargeInBtn.disabled = false;
+            setVoiceStatus("listening", "Listening...");
+          };
+
+          ws.onmessage = (evt) => {
+            if (evt.data instanceof ArrayBuffer) {
+              schedulePcm24kPlayback(evt.data);
+              return;
+            }
+            let msg;
+            try { msg = JSON.parse(evt.data); } catch (_) { return; }
+
+            if (msg.type === "ready") {
+              appendTranscript("System", `Connected to ${msg.model} (${msg.location}) [${selectedLanguage}].`);
+            } else if (msg.type === "latency") {
+              latencyMeter.textContent = `Response Latency: ${Math.round(Number(msg.first_byte_latency_ms || 0))} ms`;
+            } else if (msg.type === "tool_call") {
+              appendAgentToolCall(msg.tool, msg.args);
+            } else if (msg.type === "interrupted") {
+              delete activeStreamSpans["You"];
+              delete activeStreamSpans["SahayataHealth"];
+              stopAllPlayback("Interrupted / Barge-In!");
+              suppressIncomingAudio = false;
+              appendTranscript("System", `Barge-in triggered (${msg.reason || "interrupted"}).`);
+            } else if (msg.type === "turn_complete") {
+              delete activeStreamSpans["You"];
+              delete activeStreamSpans["SahayataHealth"];
+              suppressIncomingAudio = false;
+              if (activeAudioSources.size === 0 && isMicActive) {
+                isModelSpeaking = false;
+                setVoiceStatus("listening", "Listening...");
+              }
+            } else if (msg.type === "transcript" && msg.text) {
+              appendTranscript(msg.role === "user" ? "You" : "SahayataHealth", msg.text, true);
+            } else if (msg.type === "text" && msg.text) {
+              appendTranscript("SahayataHealth", msg.text, true);
+            } else if (msg.type === "pii_masked" && Array.isArray(msg.fields)) {
+              appendTranscript("System", `DPDP PII masked before AI: ${msg.fields.join(", ")}`);
+            } else if (msg.type === "guardrail" && msg.message) {
+              appendTranscript("System", msg.message);
+            } else if (msg.type === "error") {
+              appendTranscript("System", `Voice error: ${msg.message}`);
+            }
+          };
+
+          ws.onerror = () => appendTranscript("System", "WebSocket connection error.");
+          ws.onclose = () => {
+            if (isMicActive) appendTranscript("System", "Voice session closed.");
+            cleanupMicSession();
+            micBtn.disabled = false;
+          };
+        } catch (err) {
+          appendTranscript("System", `Unable to start microphone: ${err.message}`);
+          cleanupMicSession();
+          micBtn.disabled = false;
+        }
+      }
+
+      micBtn.addEventListener("click", () => (isMicActive ? cleanupMicSession() : startMicSession()));
+      bargeInBtn.addEventListener("click", () => {
+        suppressIncomingAudio = true;
+        stopAllPlayback("Interrupted / Barge-In!");
+        if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "barge_in" }));
+      });
+
+      document.querySelectorAll(".hint-chip").forEach((chip) => {
+        chip.addEventListener("click", async () => {
+          const prompt = chip.dataset.prompt;
+          if (!prompt) return;
+          if (ws && ws.readyState === WebSocket.OPEN) {
+            suppressIncomingAudio = false;
+            appendTranscript("You", prompt);
+            ws.send(JSON.stringify({ type: "text", text: prompt }));
+            return;
+          }
+          appendTranscript("You", prompt);
+          try {
+            const res = await fetch("/api/assistant-query", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                text: prompt,
+                language: selectedLanguage,
+                city: billCityInput.value.trim() || "Bengaluru",
+              }),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || "Query failed");
+            if (data.latency_ms !== undefined) {
+              latencyMeter.textContent = `Response Latency: ${Math.round(Number(data.latency_ms))} ms`;
+            }
+            (data.tool_calls || []).forEach((tc) => appendAgentToolCall(tc.tool, tc.args));
+            appendTranscript("SahayataHealth", data.reply);
+          } catch (err) {
+            appendTranscript("System", `Assistant error: ${err.message}`);
+          }
+        });
+      });
+
+      // ---------- Tab A: Surgery Bill, Vay Vandana 70+, IRDAI Rescue & DPDP NGO Link ----------
+      const billInput = document.getElementById("bill-input");
+      const billCityInput = document.getElementById("bill-city-input");
+      const billAgeInput = document.getElementById("bill-age-input");
+      const billResult = document.getElementById("bill-result");
+      const checkBillBtn = document.getElementById("check-bill-btn");
+      const sampleBillBtn = document.getElementById("sample-bill-btn");
+      const sampleSh8841Btn = document.getElementById("sample-sh8841-btn");
+      let lastBillAudit = null;
+
+      sampleBillBtn.addEventListener("click", () => {
+        billAgeInput.value = "72";
+        billCityInput.value = "Bengaluru";
+        billInput.value =
+          "Patient Rajesh Kumar (Age 72) | Aadhaar: 4321 8765 1098 | Mobile: +91 9876543210 | Policy No: POL-2025-449911\n" +
+          "Private hospital quoted ₹1,20,000 for Cataract Surgery / Coronary Angioplasty (single stent). " +
+          "TPA flagged Clause 4.1 waiting period and asked for stent sticker barcode and pre-op CAG report.";
+      });
+
+      sampleSh8841Btn.addEventListener("click", () => {
+        billAgeInput.value = "72";
+        billCityInput.value = "Bengaluru";
+        billInput.value =
+          "Patient A.K. (Age 72, Bengaluru) | Aadhaar: 1234 5678 1234 | Mobile: +91 9811122321\n" +
+          "Quoted ₹1,45,000 for Laparoscopic Cholecystectomy (Gallbladder Removal). " +
+          "Missing Ultrasound Scan; TPA raised Clause 4.1 denial.";
+      });
+
+      checkBillBtn.addEventListener("click", async () => {
+        const text = billInput.value.trim();
+        if (!text) return;
+        checkBillBtn.disabled = true;
+        checkBillBtn.textContent = "Analyzing...";
+        try {
+          const ageVal = billAgeInput.value ? Number(billAgeInput.value) : null;
+          const res = await fetch("/api/check-bill", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ bill_text: text, patient_age: ageVal }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "Request failed");
+          lastBillAudit = data;
+          if (data.audit_latency_s !== undefined) {
+            auditTelemetry.textContent = `Audit: ${data.audit_latency_s}s`;
+          }
+
+          const piiHtml = data.masked_fields && data.masked_fields.length
+            ? `<div class="pii-banner">🔒 <strong>DPDP PII Masking Active:</strong> Redacted <code>${escapeHtml(data.masked_fields.join(", "))}</code> before AI analysis.<div class="masked-preview">${escapeHtml(data.masked_text)}</div></div>`
+            : "";
+
+          const vayHtml = data.vay_vandana && data.vay_vandana.eligible
+            ? `<div class="vay-banner">🩺 ${escapeHtml(data.vay_vandana.note)}</div>`
+            : "";
+
+          const primary = data.matches && data.matches[0];
+          const metricsHtml = primary
+            ? `<div class="metrics-grid">
+                <div class="metric-card"><div class="metric-label">PM-JAY (${escapeHtml(primary.package_code)})</div><div class="metric-value">₹${Number(primary.pmjay_rate_inr).toLocaleString("en-IN")}</div></div>
+                <div class="metric-card"><div class="metric-label">Compared Quote</div><div class="metric-value">₹${Number(primary.compared_quote_inr).toLocaleString("en-IN")}</div></div>
+                <div class="metric-card"><div class="metric-label">Variance vs PM-JAY</div><div class="metric-value overcharge">+₹${Number(primary.variance_vs_pmjay_inr).toLocaleString("en-IN")}</div></div>
+              </div>`
+            : "";
+
+          const irdai = data.irdai_rescue;
+          const irdaiHtml = irdai
+            ? `<div style="margin-top:10px;">
+                <strong>IRDAI 2024 Cashless Rescue:</strong>
+                <ul style="margin:4px 0 8px; padding-left:18px; font-size:0.84rem;">
+                  ${(irdai.irdai_clauses || []).map((c) => `<li>${escapeHtml(c)}</li>`).join("")}
+                </ul>
+                <details open>
+                  <summary style="cursor:pointer; font-weight:700; font-size:0.84rem;">📄 Treating Doctor Necessity Letter &amp; GRO Appeal Drafts</summary>
+                  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                    <button id="copy-doctor-letter-btn" class="btn btn-secondary btn-sm" type="button">📋 Copy Doctor Letter</button>
+                    <button id="copy-gro-appeal-btn" class="btn btn-secondary btn-sm" type="button">📋 Copy GRO Appeal</button>
+                    <button id="print-rescue-btn" class="btn btn-secondary btn-sm" type="button">🖨️ Print Letters</button>
+                  </div>
+                  <div class="letter-box">${escapeHtml(irdai.treating_doctor_letter)}</div>
+                  <div class="letter-box">${escapeHtml(irdai.gro_appeal_draft)}</div>
+                </details>
+              </div>`
+            : "";
+
+          const consentHtml = `
+            <div class="consent-row">
+              <label style="font-size:0.82rem; font-weight:600; display:flex; align-items:center; gap:6px;">
+                <input id="dpdp-consent-cb" type="checkbox" checked />
+                Spoken DPDP Act 2023 Consent Verified (uncheck to test HTTP 403 block)
+              </label>
+              <button id="send-ngo-btn" class="btn btn-purple btn-sm" type="button">🤝 Consent: Auto-Link NGO</button>
+              <span id="ngo-link-status" style="font-size:0.8rem;"></span>
+            </div>
+          `;
+
+          billResult.innerHTML = `
+            ${piiHtml}${vayHtml}
+            <p style="margin:0 0 6px; font-size:0.88rem;"><strong>Benchmark Summary:</strong> ${escapeHtml(data.benchmark_summary)}</p>
+            <p style="margin:0 0 8px; font-size:0.88rem;"><strong>TPA Decoding:</strong> ${escapeHtml(data.tpa_rejection_decoding)}</p>
+            ${metricsHtml}${irdaiHtml}${consentHtml}
+          `;
+          billResult.classList.add("visible");
+
+          if (irdai) {
+            const copyDocBtn = document.getElementById("copy-doctor-letter-btn");
+            const copyGroBtn = document.getElementById("copy-gro-appeal-btn");
+            const printBtn = document.getElementById("print-rescue-btn");
+            if (copyDocBtn) copyDocBtn.addEventListener("click", () => copyTextWithFeedback(copyDocBtn, irdai.treating_doctor_letter));
+            if (copyGroBtn) copyGroBtn.addEventListener("click", () => copyTextWithFeedback(copyGroBtn, irdai.gro_appeal_draft));
+            if (printBtn) printBtn.addEventListener("click", () => printLetters(irdai.treating_doctor_letter, irdai.gro_appeal_draft));
+          }
+
+          document.getElementById("send-ngo-btn").addEventListener("click", async () => {
+            const consentGiven = document.getElementById("dpdp-consent-cb").checked;
+            const statusSpan = document.getElementById("ngo-link-status");
+            const p = lastBillAudit.matches && lastBillAudit.matches[0];
+            try {
+              const linkRes = await fetch("/api/ngo-link", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  summary_text: lastBillAudit.masked_text,
+                  procedure_name: p ? p.procedure_name : "Hospital Cashless Audit",
+                  quoted_amount_inr: p ? p.compared_quote_inr : lastBillAudit.quoted_amount_inr,
+                  pmjay_rate_inr: p ? p.pmjay_rate_inr : null,
+                  city: billCityInput.value.trim() || "Bengaluru",
+                  patient_age: lastBillAudit.patient_age,
+                  consent_given: consentGiven,
+                  flags: lastBillAudit.flags || [],
+                }),
+              });
+              const linkData = await linkRes.json();
+              if (!linkRes.ok) {
+                statusSpan.innerHTML = `<span class="badge-pill danger">HTTP ${linkRes.status}: ${escapeHtml(linkData.detail)}</span>`;
+                return;
+              }
+              statusSpan.innerHTML = `<span class="badge-pill">Synced Case #${escapeHtml(linkData.case.case_id)} → ${escapeHtml(linkData.case.ngo_partner.name)}</span>`;
+              loadNgoCases();
+            } catch (e) {
+              statusSpan.textContent = e.message;
+            }
+          });
+        } catch (err) {
+          billResult.innerHTML = `<p style="color:var(--danger); margin:0;">Error: ${escapeHtml(err.message)}</p>`;
+          billResult.classList.add("visible");
+        } finally {
+          checkBillBtn.disabled = false;
+          checkBillBtn.textContent = "Analyze Bill & Cashless Rescue";
+        }
+      });
+
+      // ---------- Tab B: Jan Aushadhi + Sun/Moon Cards + Nearest Kendras ----------
+      const medicineInput = document.getElementById("medicine-input");
+      const medicineResult = document.getElementById("medicine-result");
+      const checkMedicineBtn = document.getElementById("check-medicine-btn");
+      const sampleMedicineBtn = document.getElementById("sample-medicine-btn");
+      const sampleGalvusBtn = document.getElementById("sample-galvus-btn");
+
+      sampleMedicineBtn.addEventListener("click", () => {
+        medicineInput.value = "Augmentin 625, Pan-D (1-0-1)";
+      });
+
+      sampleGalvusBtn.addEventListener("click", () => {
+        medicineInput.value = "Galvus Met 50/500, Glycomet GP 1 (Morning + Night)";
+      });
+
+      checkMedicineBtn.addEventListener("click", async () => {
+        const text = medicineInput.value.trim();
+        if (!text) return;
+        checkMedicineBtn.disabled = true;
+        checkMedicineBtn.textContent = "Searching...";
+        try {
+          const [medRes, nearbyRes] = await Promise.all([
+            fetch("/api/check-medicine", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ prescription_text: text }),
+            }),
+            fetch(`/api/nearby?city=${encodeURIComponent(billCityInput.value.trim() || "Bengaluru")}`),
+          ]);
+          const data = await medRes.json();
+          const nearby = await nearbyRes.json();
+          if (!medRes.ok) throw new Error(data.detail || "Request failed");
+          if (data.audit_latency_s !== undefined) {
+            auditTelemetry.textContent = `Audit: ${data.audit_latency_s}s`;
+          }
+
+          const rowsHtml = (data.matches || []).map((m) => `
+            <tr>
+              <td><strong>${escapeHtml(m.brand_name)}</strong></td>
+              <td>${escapeHtml(m.generic_molecule)}</td>
+              <td>₹${Number(m.brand_price_inr).toFixed(2)}</td>
+              <td><strong>₹${Number(m.jan_aushadhi_price_inr).toFixed(2)}</strong></td>
+              <td><span class="badge-pill">${escapeHtml(m.savings_percent)}% OFF</span></td>
+              <td>${escapeHtml(formatDosageCard(m.dosage_card))}</td>
+            </tr>
+          `).join("");
+
+          const kendraHtml = (nearby.kendras || []).slice(0, 2).map((k) =>
+            `<li><strong>${escapeHtml(k.name)}</strong> — ${escapeHtml(k.distance_km)} km (${escapeHtml(k.open_hours)})</li>`
+          ).join("");
+
+          medicineResult.innerHTML = `
+            <div class="metrics-grid">
+              <div class="metric-card"><div class="metric-label">Branded Total</div><div class="metric-value">₹${Number(data.total_brand_cost_inr).toFixed(2)}</div></div>
+              <div class="metric-card"><div class="metric-label">Jan Aushadhi Total</div><div class="metric-value">₹${Number(data.total_jan_aushadhi_cost_inr).toFixed(2)}</div></div>
+              <div class="metric-card"><div class="metric-label">Instant Savings</div><div class="metric-value savings">₹${Number(data.total_savings_inr).toFixed(2)} (${escapeHtml(data.overall_savings_percent)}%)</div></div>
+            </div>
+            <p style="margin:6px 0 8px; font-size:0.86rem;">${escapeHtml(data.guidance)}</p>
+            ${rowsHtml ? `<table><thead><tr><th>Brand</th><th>Generic Molecule</th><th>MRP</th><th>PMBJP</th><th>Savings</th><th>Dosage Card</th></tr></thead><tbody>${rowsHtml}</tbody></table>` : ""}
+            ${kendraHtml ? `<div style="margin-top:10px; font-size:0.83rem;"><strong>Nearest Jan Aushadhi Kendras:</strong><ul style="margin:4px 0 0; padding-left:18px;">${kendraHtml}</ul></div>` : ""}
+          `;
+          medicineResult.classList.add("visible");
+        } catch (err) {
+          medicineResult.innerHTML = `<p style="color:var(--danger); margin:0;">Error: ${escapeHtml(err.message)}</p>`;
+          medicineResult.classList.add("visible");
+        } finally {
+          checkMedicineBtn.disabled = false;
+          checkMedicineBtn.textContent = "Find Jan Aushadhi + Kendras";
+        }
+      });
+
+      // ---------- Tab C: Document OCR & <0.75 Confidence Gate ----------
+      const ocrFileInput = document.getElementById("ocr-file-input");
+      const ocrSpecimenInput = document.getElementById("ocr-specimen-input");
+      const ocrResult = document.getElementById("ocr-result");
+      const runOcrBtn = document.getElementById("run-ocr-btn");
+      const sampleOcrBtn = document.getElementById("sample-ocr-btn");
+
+      sampleOcrBtn.addEventListener("click", () => {
+        ocrSpecimenInput.value =
+          "Augmentin 625 1-0-1 [conf:0.94]\n" +
+          "Telma 40 0-0-1 [conf:0.89]\n" +
+          "Blurry handwritten capsule 500mg [conf:0.54]";
+      });
+
+      runOcrBtn.addEventListener("click", async () => {
+        const form = new FormData();
+        if (ocrFileInput.files[0]) form.append("file", ocrFileInput.files[0]);
+        form.append("specimen_text", ocrSpecimenInput.value.trim());
+        form.append("city", billCityInput.value.trim() || "Bengaluru");
+
+        runOcrBtn.disabled = true;
+        runOcrBtn.textContent = "Scanning...";
+        try {
+          const res = await fetch("/analyze-document", { method: "POST", body: form });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "OCR failed");
+          if (data.audit_latency_s !== undefined) {
+            auditTelemetry.textContent = `Audit: ${data.audit_latency_s}s`;
+          }
+
+          const blocked = (data.ocr_safety_gate && data.ocr_safety_gate.blocked_items) || [];
+          const blockedHtml = blocked.length
+            ? `<div class="safety-block">🛑 <strong>OCR Confidence Gate (&lt; 0.75):</strong> ${blocked.map((b) => `<code>${escapeHtml(b.medicine_name)}</code> → <strong>${escapeHtml(b.status)}</strong> (${escapeHtml(b.confidence)})`).join("<br/>")}</div>`
+            : "";
+
+          const medsHtml = (data.medicine_matches || []).map((m) => `
+            <tr>
+              <td><strong>${escapeHtml(m.brand_name)}</strong> (${escapeHtml(m.confidence)})</td>
+              <td>${escapeHtml(m.generic_molecule)}</td>
+              <td>₹${Number(m.jan_aushadhi_price_inr).toFixed(2)} <span class="badge-pill">${escapeHtml(m.savings_percent)}% OFF</span></td>
+              <td>${escapeHtml(formatDosageCard(m.dosage_card))}</td>
+            </tr>
+          `).join("");
+
+          const noticeHtml = data.ocr_notice
+            ? `<div class="vay-banner" style="background:var(--warn-bg); border-color:var(--warn-border); color:var(--warn-text);">ℹ️ ${escapeHtml(data.ocr_notice)}</div>`
+            : "";
+
+          ocrResult.innerHTML = `
+            <div class="pii-banner">✅ In-Memory Only (Zero Disk Save) • Mode: <code>${escapeHtml(data.ocr_mode || "specimen")}</code> • Audit Time: ${escapeHtml(data.audit_latency_s)}s</div>
+            ${noticeHtml}${blockedHtml}
+            ${medsHtml ? `<table><thead><tr><th>Verified Line</th><th>Generic</th><th>Jan Aushadhi</th><th>Sun/Moon Card</th></tr></thead><tbody>${medsHtml}</tbody></table>` : "<p style='font-size:0.84rem; margin:0;'>No verified medicine matches.</p>"}
+          `;
+          ocrResult.classList.add("visible");
+        } catch (err) {
+          ocrResult.innerHTML = `<p style="color:var(--danger); margin:0;">Error: ${escapeHtml(err.message)}</p>`;
+          ocrResult.classList.add("visible");
+        } finally {
+          runOcrBtn.disabled = false;
+          runOcrBtn.textContent = "Run In-Memory OCR & Safety Gate";
+        }
+      });
+
+      // ---------- Live Helpdesk & NGO Doctor Dashboard (3s Sync) ----------
+      const ngoCasesList = document.getElementById("ngo-cases-list");
+      const refreshCasesBtn = document.getElementById("refresh-cases-btn");
+      let lastCasesSignature = "";
+
+      async function loadNgoCases() {
+        try {
+          const res = await fetch("/api/cases");
+          const data = await res.json();
+          let cases = data.cases || [];
+          if (ngoFilter === "ayushman") {
+            cases = cases.filter((c) => (c.flags || []).some((f) => f.includes("PM-JAY") || f.includes("Vay Vandana")));
+          } else if (ngoFilter === "cashless") {
+            cases = cases.filter((c) => c.dpdp_consent_logged);
+          }
+
+          const signature = JSON.stringify([ngoFilter, cases.map((c) => [c.case_id, c.status, c.updated_at])]);
+          if (signature === lastCasesSignature) return;
+          lastCasesSignature = signature;
+
+          if (!cases.length) {
+            ngoCasesList.innerHTML = `<p style="font-size:0.84rem; color:var(--muted);">No cases in this queue. Audit a bill on the left and click <strong>Consent: Auto-Link NGO</strong>.</p>`;
+            return;
+          }
+
+          ngoCasesList.innerHTML = cases.map((c) => `
+            <div class="case-card">
+              <div class="case-card-top">
+                <strong>Case #${escapeHtml(c.case_id)} • ${escapeHtml(c.procedure_name)}</strong>
+                <span class="badge-pill blue">DPDP MASKED</span>
+              </div>
+              <div style="font-size:0.81rem; color:var(--muted);">
+                ${escapeHtml(c.city)}${c.patient_age ? ` • Age ${escapeHtml(c.patient_age)}` : ""} • NGO: <strong>${escapeHtml((c.ngo_partner && c.ngo_partner.name) || "")}</strong> (SLA ${(c.ngo_partner && c.ngo_partner.sla_hours) || 4}h)
+              </div>
+              <div class="masked-preview">${escapeHtml(c.display_summary || c.masked_summary)}</div>
+              <div class="case-flags">
+                <span class="badge-pill">${escapeHtml(c.status)}</span>
+                ${(c.flags || []).map((f) => `<span class="badge-pill danger">${escapeHtml(f)}</span>`).join("")}
+              </div>
+              <div class="case-actions">
+                <button class="btn btn-primary btn-sm ngo-act" data-id="${escapeHtml(c.case_id)}" data-act="approve_verify" type="button">Approve &amp; Verify</button>
+                <button class="btn btn-amber btn-sm ngo-act" data-id="${escapeHtml(c.case_id)}" data-act="request_scan_proof" type="button">Request Scan Proof</button>
+                <button class="btn btn-purple btn-sm ngo-act" data-id="${escapeHtml(c.case_id)}" data-act="refer_pmjay_ngo" type="button">Refer PM-JAY+NGO</button>
+                <button class="btn btn-secondary btn-sm ngo-del" data-id="${escapeHtml(c.case_id)}" type="button">🗑️ Right to Erasure</button>
+              </div>
+            </div>
+          `).join("");
+
+          document.querySelectorAll(".ngo-act").forEach((b) => {
+            b.addEventListener("click", async () => {
+              const r = await fetch("/api/ngo-decision", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ case_id: b.dataset.id, action: b.dataset.act }),
+              });
+              if (r.ok) loadNgoCases();
+            });
+          });
+
+          document.querySelectorAll(".ngo-del").forEach((b) => {
+            b.addEventListener("click", async () => {
+              const r = await fetch(`/api/cases/${encodeURIComponent(b.dataset.id)}`, { method: "DELETE" });
+              if (r.ok) loadNgoCases();
+            });
+          });
+        } catch (_) {}
+      }
+
+      const resetDemoBtn = document.getElementById("reset-demo-btn");
+      refreshCasesBtn.addEventListener("click", loadNgoCases);
+      resetDemoBtn.addEventListener("click", async () => {
+        await fetch("/api/cases/reset-demo", { method: "POST" });
+        loadNgoCases();
+      });
+      loadNgoCases();
+      setInterval(loadNgoCases, 3000);
+    })();
+  </script>
+</body>
+</html>

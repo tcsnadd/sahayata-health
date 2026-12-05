@@ -1,0 +1,168 @@
+[
+  {
+    "package_code": "SE001A",
+    "procedure_name": "Cataract Surgery (Phacoemulsification with Foldable IOL)",
+    "pmjay_rate_inr": 7500,
+    "typical_private_hospital_quote_inr": 35000,
+    "common_tpa_rejection_reasons": [
+      "Missing pre-operative visual acuity documentation (Snellen chart reading)",
+      "Claim submitted for premium multifocal/toric IOL upgrade without patient consent form",
+      "Absence of A-scan biometry report and pre-op slit-lamp photo"
+    ]
+  },
+  {
+    "package_code": "SG012A",
+    "procedure_name": "Appendectomy (Laparoscopic)",
+    "pmjay_rate_inr": 14000,
+    "typical_private_hospital_quote_inr": 65000,
+    "common_tpa_rejection_reasons": [
+      "Ultrasound or CT abdomen report not attached with pre-authorization request",
+      "Interval appendectomy billed as emergency without acute symptom notes",
+      "Histopathology report missing in final claim settlement"
+    ]
+  },
+  {
+    "package_code": "MC004A",
+    "procedure_name": "Coronary Angioplasty (PTCA - Single Stent)",
+    "pmjay_rate_inr": 65000,
+    "typical_private_hospital_quote_inr": 185000,
+    "common_tpa_rejection_reasons": [
+      "Coronary angiography (CAG) CD/video and lesion percentage report missing",
+      "Stent sticker with barcode and DCGI/FDA approval details not uploaded",
+      "Lack of ECG and Troponin-I evidence justifying emergency angioplasty"
+    ]
+  },
+  {
+    "package_code": "SO008B",
+    "procedure_name": "Cesarean Section (C-Section Delivery)",
+    "pmjay_rate_inr": 11500,
+    "typical_private_hospital_quote_inr": 75000,
+    "common_tpa_rejection_reasons": [
+      "Obstetrician clinical justification for C-section over normal delivery missing",
+      "Partograph and fetal distress/CTG tracing not included",
+      "Elective C-section performed without documented medical indication"
+    ]
+  },
+  {
+    "package_code": "SB021A",
+    "procedure_name": "Total Knee Replacement (Unilateral)",
+    "pmjay_rate_inr": 80000,
+    "typical_private_hospital_quote_inr": 240000,
+    "common_tpa_rejection_reasons": [
+      "Standing AP/lateral knee X-ray showing Grade III/IV osteoarthritis missing",
+      "Implant invoice and manufacturer barcode stickers not attached",
+      "Prior conservative physiotherapy failure notes not documented"
+    ]
+  },
+  {
+    "package_code": "SG019A",
+    "procedure_name": "Gallbladder Removal (Laparoscopic Cholecystectomy)",
+    "pmjay_rate_inr": 35000,
+    "typical_private_hospital_quote_inr": 145000,
+    "mandatory_scans": ["Ultrasound Scan (USG Whole Abdomen)"],
+    "common_tpa_rejection_reasons": [
+      "Missing Ultrasound Scan (USG whole abdomen confirming cholelithiasis) at pre-auth",
+      "Asymptomatic gallstones operated without documented biliary colic history",
+      "Post-operative discharge summary lacking operative findings"
+    ]
+  },
+  {
+    "package_code": "SU014A",
+    "procedure_name": "Kidney Stone Removal (PCNL - Percutaneous Nephrolithotomy)",
+    "pmjay_rate_inr": 25000,
+    "typical_private_hospital_quote_inr": 95000,
+    "common_tpa_rejection_reasons": [
+      "NCCT KUB / IVP scan showing stone size and location not attached",
+      "DJ stent insertion and removal billed separately instead of bundled package",
+      "Missing urine culture and renal function test (KFT) reports"
+    ]
+  },
+  {
+    "package_code": "SG005A",
+    "procedure_name": "Inguinal Hernia Repair (Mesh Hernioplasty)",
+    "pmjay_rate_inr": 15000,
+    "typical_private_hospital_quote_inr": 60000,
+    "common_tpa_rejection_reasons": [
+      "Mesh batch sticker and invoice omitted from claim documents",
+      "Bilateral hernia billed as two separate full-rate admissions",
+      "Pre-operative clinical examination and USG inguinoscrotal report missing"
+    ]
+  },
+  {
+    "package_code": "SO012A",
+    "procedure_name": "Hysterectomy (Total Abdominal / Laparoscopic)",
+    "pmjay_rate_inr": 20000,
+    "typical_private_hospital_quote_inr": 90000,
+    "common_tpa_rejection_reasons": [
+      "Mandatory second-opinion / pelvic USG and endometrial biopsy missing for patients under 40",
+      "Histopathology report of uterus specimen not submitted",
+      "Medical management failure not documented prior to surgery"
+    ]
+  },
+  {
+    "package_code": "MG011A",
+    "procedure_name": "Hemodialysis (Per Session)",
+    "pmjay_rate_inr": 1800,
+    "typical_private_hospital_quote_inr": 4500,
+    "common_tpa_rejection_reasons": [
+      "Nephrologist prescription and CKD Stage 5 diagnosis not updated",
+      "Pre- and post-dialysis vitals and session log sheet unsigned",
+      "Dialyzer reuse or erythropoietin billed outside approved add-on rules"
+    ]
+  },
+  {
+    "package_code": "SB018A",
+    "procedure_name": "Total Hip Replacement (Cemented / Uncemented)",
+    "pmjay_rate_inr": 85000,
+    "typical_private_hospital_quote_inr": 260000,
+    "common_tpa_rejection_reasons": [
+      "Pelvis with both hips X-ray (pre-op and post-op) not uploaded",
+      "Implant pouch barcode and serial number sticker missing",
+      "Mismatch between fracture/AVN diagnosis and selected implant package"
+    ]
+  },
+  {
+    "package_code": "MC010A",
+    "procedure_name": "Coronary Artery Bypass Grafting (CABG)",
+    "pmjay_rate_inr": 120000,
+    "typical_private_hospital_quote_inr": 350000,
+    "common_tpa_rejection_reasons": [
+      "Triple-vessel disease CAG report and 2D Echo (LVEF) missing",
+      "ICU stay extension billed without daily intensivist progress notes",
+      "Blood transfusion cross-match and component slips not attached"
+    ]
+  },
+  {
+    "package_code": "SL003A",
+    "procedure_name": "Tonsillectomy (with or without Adenoidectomy)",
+    "pmjay_rate_inr": 9000,
+    "typical_private_hospital_quote_inr": 42000,
+    "common_tpa_rejection_reasons": [
+      "History of recurrent acute tonsillitis episodes not documented",
+      "Pre-anesthetic checkup (PAC) and coagulation profile missing",
+      "Coblation wand consumables billed illegally as extra out-of-pocket charges"
+    ]
+  },
+  {
+    "package_code": "MG032A",
+    "procedure_name": "Dengue / Severe Febrile Illness (ICU Management per Day)",
+    "pmjay_rate_inr": 4500,
+    "typical_private_hospital_quote_inr": 18000,
+    "common_tpa_rejection_reasons": [
+      "NS1 antigen / IgM ELISA positive lab report not attached",
+      "Daily platelet count trend and ICU indication notes missing",
+      "Platelet apheresis (SDP) transfused without documented count below threshold or bleeding"
+    ]
+  },
+  {
+    "package_code": "MO007A",
+    "procedure_name": "Chemotherapy Cycle (Standard Solid Tumor Regimen)",
+    "pmjay_rate_inr": 8500,
+    "typical_private_hospital_quote_inr": 32000,
+    "common_tpa_rejection_reasons": [
+      "Biopsy/histopathology confirmation and oncologist protocol sheet missing",
+      "Drug vials empty batch stickers and administration chart not uploaded",
+      "Day-care chemotherapy billed as multi-day inpatient ward admission"
+    ]
+  }
+]

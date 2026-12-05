@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+websockets
+google-genai
+python-multipart
+python-dotenv
+pillow
+httpx
+google-cloud-firestore

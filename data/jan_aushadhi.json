@@ -1,0 +1,116 @@
+[
+  {
+    "brand_name": "Augmentin 625 Duo (10 Tablets)",
+    "generic_molecule": "Amoxycillin 500mg + Clavulanic Acid 125mg",
+    "brand_price_inr": 201.0,
+    "jan_aushadhi_price_inr": 52.0,
+    "savings_percent": 74.1
+  },
+  {
+    "brand_name": "Pan-D (15 Capsules)",
+    "generic_molecule": "Pantoprazole 40mg + Domperidone 30mg SR",
+    "brand_price_inr": 199.0,
+    "jan_aushadhi_price_inr": 25.0,
+    "savings_percent": 87.4
+  },
+  {
+    "brand_name": "Crocin 650 (15 Tablets)",
+    "generic_molecule": "Paracetamol 650mg",
+    "brand_price_inr": 33.0,
+    "jan_aushadhi_price_inr": 12.0,
+    "savings_percent": 63.6
+  },
+  {
+    "brand_name": "Telma 40 (15 Tablets)",
+    "generic_molecule": "Telmisartan 40mg",
+    "brand_price_inr": 185.0,
+    "jan_aushadhi_price_inr": 18.0,
+    "savings_percent": 90.3
+  },
+  {
+    "pmbjp_code": "PMBJP00102",
+    "brand_name": "Galvus Met 50/500 (10 Tablets)",
+    "generic_molecule": "Vildagliptin 50mg + Metformin 500mg",
+    "brand_price_inr": 280.0,
+    "jan_aushadhi_price_inr": 48.0,
+    "savings_percent": 82.9
+  },
+  {
+    "pmbjp_code": "PMBJP00045",
+    "brand_name": "Glycomet-GP 1 (15 Tablets)",
+    "generic_molecule": "Glimepiride 1mg + Metformin 500mg SR",
+    "brand_price_inr": 195.0,
+    "jan_aushadhi_price_inr": 27.0,
+    "savings_percent": 86.2
+  },
+  {
+    "brand_name": "Atorva 10 (15 Tablets)",
+    "generic_molecule": "Atorvastatin 10mg",
+    "brand_price_inr": 96.0,
+    "jan_aushadhi_price_inr": 11.0,
+    "savings_percent": 88.5
+  },
+  {
+    "brand_name": "Ecosprin 75 (14 Tablets)",
+    "generic_molecule": "Aspirin 75mg Gastro-Resistant",
+    "brand_price_inr": 6.0,
+    "jan_aushadhi_price_inr": 3.0,
+    "savings_percent": 50.0
+  },
+  {
+    "brand_name": "Shelcal 500 (15 Tablets)",
+    "generic_molecule": "Elemental Calcium 500mg + Vitamin D3 250 IU",
+    "brand_price_inr": 144.0,
+    "jan_aushadhi_price_inr": 24.0,
+    "savings_percent": 83.3
+  },
+  {
+    "brand_name": "Azithral 500 (5 Tablets)",
+    "generic_molecule": "Azithromycin 500mg",
+    "brand_price_inr": 132.0,
+    "jan_aushadhi_price_inr": 32.0,
+    "savings_percent": 75.8
+  },
+  {
+    "brand_name": "Montair LC (15 Tablets)",
+    "generic_molecule": "Montelukast 10mg + Levocetirizine 5mg",
+    "brand_price_inr": 310.0,
+    "jan_aushadhi_price_inr": 28.0,
+    "savings_percent": 91.0
+  },
+  {
+    "brand_name": "Amlong 5 (15 Tablets)",
+    "generic_molecule": "Amlodipine 5mg",
+    "brand_price_inr": 45.0,
+    "jan_aushadhi_price_inr": 6.0,
+    "savings_percent": 86.7
+  },
+  {
+    "brand_name": "Thyronorm 50mcg (100 Tablets)",
+    "generic_molecule": "Levothyroxine Sodium 50mcg",
+    "brand_price_inr": 148.0,
+    "jan_aushadhi_price_inr": 40.0,
+    "savings_percent": 73.0
+  },
+  {
+    "brand_name": "Clopitab 75 (15 Tablets)",
+    "generic_molecule": "Clopidogrel 75mg",
+    "brand_price_inr": 115.0,
+    "jan_aushadhi_price_inr": 18.0,
+    "savings_percent": 84.3
+  },
+  {
+    "brand_name": "Becosules Capsules (20 Capsules)",
+    "generic_molecule": "Vitamin B-Complex + Vitamin C",
+    "brand_price_inr": 54.0,
+    "jan_aushadhi_price_inr": 16.0,
+    "savings_percent": 70.4
+  },
+  {
+    "brand_name": "Allegra 120 (10 Tablets)",
+    "generic_molecule": "Fexofenadine 120mg",
+    "brand_price_inr": 235.0,
+    "jan_aushadhi_price_inr": 30.0,
+    "savings_percent": 87.2
+  }
+]
