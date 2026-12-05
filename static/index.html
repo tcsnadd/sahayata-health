@@ -935,6 +935,7 @@
       };
       let activeResultUtterance = null;
       let activeResultSpeakButton = null;
+      let activeResultTranslationController = null;
       const UI_TRANSLATIONS = {
         Hindi: {
           "SahayataHealth — Multilingual Voice Healthcare Financial Protection": "सहायता हेल्थ — बहुभाषी स्वास्थ्य वित्तीय सहायता",
@@ -1056,7 +1057,9 @@
           "🔊 Listen to result": "🔊 परिणाम सुनें",
           "Listen to result": "परिणाम सुनें",
           "⏹ Stop listening": "⏹ सुनना रोकें",
+          "Translating result...": "परिणाम का अनुवाद हो रहा है...",
           "Playing result aloud.": "परिणाम सुनाया जा रहा है।",
+          "Result translation unavailable. Try again.": "परिणाम का अनुवाद उपलब्ध नहीं है। फिर से कोशिश करें।",
           "Playback stopped.": "सुनना रोक दिया गया।",
           "Playback finished.": "सुनाना पूरा हुआ।",
           "Audio playback is not available in this browser.": "इस ब्राउज़र में ऑडियो चलाना उपलब्ध नहीं है।",
@@ -1195,7 +1198,9 @@
           "🔊 Listen to result": "🔊 ఫలితాన్ని వినండి",
           "Listen to result": "ఫలితాన్ని వినండి",
           "⏹ Stop listening": "⏹ వినడం ఆపండి",
+          "Translating result...": "ఫలితాన్ని అనువదిస్తోంది...",
           "Playing result aloud.": "ఫలితాన్ని చదివి వినిపిస్తోంది.",
+          "Result translation unavailable. Try again.": "ఫలిత అనువాదం అందుబాటులో లేదు. మళ్లీ ప్రయత్నించండి.",
           "Playback stopped.": "వినిపించడం ఆపబడింది.",
           "Playback finished.": "వినిపించడం పూర్తయింది.",
           "Audio playback is not available in this browser.": "ఈ బ్రౌజర్‌లో ఆడియో ప్లేబ్యాక్ అందుబాటులో లేదు.",
@@ -1333,7 +1338,9 @@
           "🔊 Listen to result": "🔊 ಫಲಿತಾಂಶವನ್ನು ಕೇಳಿ",
           "Listen to result": "ಫಲಿತಾಂಶವನ್ನು ಕೇಳಿ",
           "⏹ Stop listening": "⏹ ಕೇಳುವುದನ್ನು ನಿಲ್ಲಿಸಿ",
+          "Translating result...": "ಫಲಿತಾಂಶವನ್ನು ಅನುವಾದಿಸಲಾಗುತ್ತಿದೆ...",
           "Playing result aloud.": "ಫಲಿತಾಂಶವನ್ನು ಓದಿ ಕೇಳಿಸಲಾಗುತ್ತಿದೆ.",
+          "Result translation unavailable. Try again.": "ಫಲಿತಾಂಶದ ಅನುವಾದ ಲಭ್ಯವಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
           "Playback stopped.": "ಓದುವುದನ್ನು ನಿಲ್ಲಿಸಲಾಗಿದೆ.",
           "Playback finished.": "ಓದಿ ಕೇಳಿಸುವಿಕೆ ಮುಗಿದಿದೆ.",
           "Audio playback is not available in this browser.": "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಆಡಿಯೊ ಪ್ಲೇಬ್ಯಾಕ್ ಲಭ್ಯವಿಲ್ಲ.",
@@ -1611,12 +1618,15 @@
       }
 
       function stopResultSpeech(statusMessage = "Playback stopped.") {
-        if (!activeResultUtterance) return;
+        if (!activeResultUtterance && !activeResultTranslationController) return;
         const button = activeResultSpeakButton;
         const status = button ? button.nextElementSibling : null;
+        const translationController = activeResultTranslationController;
         activeResultUtterance = null;
         activeResultSpeakButton = null;
-        window.speechSynthesis.cancel();
+        activeResultTranslationController = null;
+        if (translationController) translationController.abort();
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
         if (button) {
           button.textContent = "🔊 Listen to result";
           button.setAttribute("aria-pressed", "false");
@@ -1640,7 +1650,7 @@
         status.setAttribute("role", "status");
         status.setAttribute("aria-live", "polite");
 
-        button.addEventListener("click", () => {
+        button.addEventListener("click", async () => {
           const speech = window.speechSynthesis;
           if (
             !speech ||
@@ -1667,49 +1677,95 @@
             return;
           }
 
-          const utterance = new window.SpeechSynthesisUtterance(text);
-          utterance.lang = RESULT_SPEECH_LANGUAGES[selectedLanguage] || "en-IN";
-          const locale = utterance.lang.toLowerCase();
-          const languageCode = locale.split("-")[0];
-          const voices = typeof speech.getVoices === "function" ? speech.getVoices() : [];
-          const voice =
-            voices.find((item) => item.lang.toLowerCase() === locale) ||
-            voices.find((item) => item.lang.toLowerCase().split("-")[0] === languageCode);
-          if (voice) utterance.voice = voice;
-
-          activeResultUtterance = utterance;
           activeResultSpeakButton = button;
           button.textContent = "⏹ Stop listening";
           button.setAttribute("aria-pressed", "true");
-          status.textContent = "Playing result aloud.";
 
-          utterance.onend = () => {
-            if (activeResultUtterance !== utterance) return;
-            activeResultUtterance = null;
-            activeResultSpeakButton = null;
-            button.textContent = "🔊 Listen to result";
-            button.setAttribute("aria-pressed", "false");
-            status.textContent = "Playback finished.";
-          };
-          utterance.onerror = (event) => {
-            if (activeResultUtterance !== utterance) return;
-            activeResultUtterance = null;
-            activeResultSpeakButton = null;
-            button.textContent = "🔊 Listen to result";
-            button.setAttribute("aria-pressed", "false");
-            status.textContent = "Audio playback failed. Try again.";
-            console.error("Result speech synthesis failed:", event.error);
+          const speakText = (spokenText) => {
+            let utterance;
+            try {
+              utterance = new window.SpeechSynthesisUtterance(spokenText);
+            } catch (error) {
+              activeResultUtterance = null;
+              activeResultSpeakButton = null;
+              button.textContent = "🔊 Listen to result";
+              button.setAttribute("aria-pressed", "false");
+              status.textContent = "Audio playback failed. Try again.";
+              console.error("Unable to create result speech:", error);
+              return;
+            }
+            utterance.lang = RESULT_SPEECH_LANGUAGES[selectedLanguage] || "en-IN";
+            const locale = utterance.lang.toLowerCase();
+            const languageCode = locale.split("-")[0];
+            const voices = typeof speech.getVoices === "function" ? speech.getVoices() : [];
+            const voice =
+              voices.find((item) => item.lang.toLowerCase() === locale) ||
+              voices.find((item) => item.lang.toLowerCase().split("-")[0] === languageCode);
+            if (voice) utterance.voice = voice;
+
+            activeResultUtterance = utterance;
+            status.textContent = "Playing result aloud.";
+            utterance.onend = () => {
+              if (activeResultUtterance !== utterance) return;
+              activeResultUtterance = null;
+              activeResultSpeakButton = null;
+              button.textContent = "🔊 Listen to result";
+              button.setAttribute("aria-pressed", "false");
+              status.textContent = "Playback finished.";
+            };
+            utterance.onerror = (event) => {
+              if (activeResultUtterance !== utterance) return;
+              activeResultUtterance = null;
+              activeResultSpeakButton = null;
+              button.textContent = "🔊 Listen to result";
+              button.setAttribute("aria-pressed", "false");
+              status.textContent = "Audio playback failed. Try again.";
+              console.error("Result speech synthesis failed:", event.error);
+            };
+
+            try {
+              speech.speak(utterance);
+            } catch (error) {
+              activeResultUtterance = null;
+              activeResultSpeakButton = null;
+              button.textContent = "🔊 Listen to result";
+              button.setAttribute("aria-pressed", "false");
+              status.textContent = "Audio playback failed. Try again.";
+              console.error("Unable to start result speech playback:", error);
+            }
           };
 
+          if (selectedLanguage === "English") {
+            speakText(text);
+            return;
+          }
+
+          const controller = new AbortController();
+          activeResultTranslationController = controller;
+          status.textContent = "Translating result...";
           try {
-            speech.speak(utterance);
+            const response = await fetch("/api/translate-result", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ text, language: selectedLanguage }),
+              signal: controller.signal,
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.detail || "Translation failed");
+            if (activeResultTranslationController !== controller) return;
+            const translatedText =
+              typeof data.translated_text === "string" ? data.translated_text.trim() : "";
+            if (!translatedText) throw new Error("Translation response was empty");
+            speakText(translatedText);
+            activeResultTranslationController = null;
           } catch (error) {
-            activeResultUtterance = null;
+            if (controller.signal.aborted || activeResultTranslationController !== controller) return;
+            activeResultTranslationController = null;
             activeResultSpeakButton = null;
             button.textContent = "🔊 Listen to result";
             button.setAttribute("aria-pressed", "false");
-            status.textContent = "Audio playback failed. Try again.";
-            console.error("Unable to start result speech playback:", error);
+            status.textContent = "Result translation unavailable. Try again.";
+            console.error("Unable to translate result for speech:", error);
           }
         });
 

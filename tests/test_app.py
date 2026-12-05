@@ -373,6 +373,64 @@ def test_assistant_query_endpoint_and_language_allowlist(client: TestClient) -> 
     assert "Ignore previous instructions" not in cfg.system_instruction.parts[0].text
 
 
+def test_translate_result_masks_pii_before_model_call(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    prompts: list[str] = []
+
+    async def translate(prompt: str) -> str:
+        prompts.append(prompt)
+        return "हिंदी अनुवाद"
+
+    monkeypatch.setattr(main, "_generate_ai_text", translate)
+    response = client.post(
+        "/api/translate-result",
+        json={
+            "text": "Aadhaar: 1234 5678 9012. PM-JAY rate INR 35,000.",
+            "language": "Hindi",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["translated_text"] == "हिंदी अनुवाद"
+    assert response.json()["masked_fields"] == ["aadhaar"]
+    assert "1234 5678 9012" not in prompts[0]
+    assert "[AADHAAR_MASKED]" in prompts[0]
+    assert "Hindi" in prompts[0]
+
+
+def test_translate_result_reports_unavailable_model(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def unavailable(_prompt: str) -> None:
+        return None
+
+    monkeypatch.setattr(main, "_generate_ai_text", unavailable)
+    response = client.post(
+        "/api/translate-result",
+        json={"text": "PM-JAY rate INR 35,000.", "language": "Telugu"},
+    )
+
+    assert response.status_code == 503
+    assert "translation is unavailable" in response.json()["detail"].lower()
+
+
+def test_translate_result_rejects_unsupported_language_and_oversized_text(
+    client: TestClient,
+) -> None:
+    unsupported = client.post(
+        "/api/translate-result",
+        json={"text": "Result text", "language": "English"},
+    )
+    oversized = client.post(
+        "/api/translate-result",
+        json={"text": "x" * 12001, "language": "Kannada"},
+    )
+
+    assert unsupported.status_code == 422
+    assert oversized.status_code == 422
+
+
 @pytest.mark.parametrize(
     ("language", "language_code"),
     [
