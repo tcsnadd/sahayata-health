@@ -1417,6 +1417,8 @@
 
       document.querySelectorAll("[data-lang]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          const scrollX = window.scrollX;
+          const scrollY = window.scrollY;
           document.querySelectorAll("[data-lang]").forEach((b) => {
             b.classList.remove("active");
             b.setAttribute("aria-pressed", "false");
@@ -1426,6 +1428,9 @@
           selectedLanguage = btn.dataset.lang || "English";
           applyUiLanguage();
           appendTranscript("System", `Preferred voice language set to ${selectedLanguage}.`);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => window.scrollTo(scrollX, scrollY));
+          });
         });
       });
 

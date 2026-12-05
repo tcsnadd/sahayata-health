@@ -80,7 +80,7 @@ GOOGLE_CLOUD_PROJECT = os.getenv("GOOGLE_CLOUD_PROJECT")
 GOOGLE_CLOUD_LOCATION = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1")
 GEMINI_TEXT_LOCATION = os.getenv("GEMINI_TEXT_LOCATION", "global")
 GEMINI_TEXT_MODEL = os.getenv("GEMINI_TEXT_MODEL", "gemini-3.5-flash")
-GEMINI_LIVE_MODEL = os.getenv("GEMINI_LIVE_MODEL", "gemini-live-2.5-flash-native-audio")
+GEMINI_LIVE_MODEL = os.getenv("GEMINI_LIVE_MODEL", "gemini-3.8-live")
 GEMINI_VOICE_NAME = os.getenv("GEMINI_VOICE_NAME", "Aoede")
 
 SPEECH_RMS_THRESHOLD = int(os.getenv("SPEECH_RMS_THRESHOLD", "500"))
@@ -299,6 +299,12 @@ class AssistantQueryRequest(BaseModel):
 
 
 ALLOWED_LANGUAGES: set[str] = {"English", "Hindi", "Telugu", "Kannada"}
+VOICE_LANGUAGE_CODES: dict[str, str] = {
+    "English": "en-IN",
+    "Hindi": "hi-IN",
+    "Telugu": "te-IN",
+    "Kannada": "kn",
+}
 
 
 @dataclass
@@ -1215,17 +1221,25 @@ def _build_live_tools() -> list[Any]:
 def _build_live_config(preferred_language: str | None = None) -> Any:
     """Build types.LiveConnectConfig for Vertex AI BidiGenerateContent."""
     instruction = VOICE_SYSTEM_INSTRUCTION
+    speech_config_kwargs: dict[str, Any] = {
+        "voice_config": types.VoiceConfig(
+            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=GEMINI_VOICE_NAME)
+        )
+    }
     if preferred_language in ALLOWED_LANGUAGES:
-        instruction += f"\n\nUser preferred UI language: {preferred_language}."
+        instruction += (
+            f"\n\nSelected response language: {preferred_language}. "
+            f"RESPOND IN {preferred_language}. YOU MUST RESPOND UNMISTAKABLY IN "
+            f"{preferred_language}. Speak every audio response and produce any transcript in "
+            f"{preferred_language}, regardless of the language in which the user speaks. "
+            "Do not switch languages unless the selected language changes."
+        )
+        speech_config_kwargs["language_code"] = VOICE_LANGUAGE_CODES[preferred_language]
     config_kwargs: dict[str, Any] = {
         "response_modalities": [types.Modality.AUDIO],
         "system_instruction": types.Content(parts=[types.Part.from_text(text=instruction)]),
         "tools": _build_live_tools(),
-        "speech_config": types.SpeechConfig(
-            voice_config=types.VoiceConfig(
-                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=GEMINI_VOICE_NAME)
-            )
-        ),
+        "speech_config": types.SpeechConfig(**speech_config_kwargs),
     }
     if hasattr(types, "AudioTranscriptionConfig"):
         config_kwargs["input_audio_transcription"] = types.AudioTranscriptionConfig()

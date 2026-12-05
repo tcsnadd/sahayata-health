@@ -6,7 +6,7 @@
 
 | Hackathon Problem Need | Solution Feature | Implementation |
 |---|---|---|
-| **Literacy & Language Barriers** | UI controls, form labels, placeholders, accessibility names and voice preference support **English, Hindi, Telugu, Kannada**; real-time voice includes native barge-in & a live 16kHz mic meter | Locale switching and page `lang` in [static/index.html](static/index.html), `WS /ws/voice` in [main.py](main.py), Web Audio 16kHz/24kHz UI in [static/index.html](static/index.html) |
+| **Literacy & Language Barriers** | UI controls, form labels, placeholders, accessibility names and audio responses follow the selected **English, Hindi, Telugu, or Kannada** language; real-time voice includes native barge-in & a live 16kHz mic meter | Locale switching and scroll preservation in [static/index.html](static/index.html), language-locked Gemini 3.8 Live audio in `WS /ws/voice` ([main.py](main.py)), Web Audio 16kHz/24kHz UI in [static/index.html](static/index.html) |
 | **Transparent Voice Performance** | Server-side first-byte latency meter (`Response Latency: XXX ms`), audit timing & Agent Activity Log | `_gemini_to_browser` in [main.py](main.py), telemetry box in [static/index.html](static/index.html) |
 | **Medicine Overcharging** | Exact salt & PMBJP lookup (e.g., *Galvus Met 50/500* ₹280→₹48, *Glycomet-GP 1* ₹195→₹27) + localized Sun/Moon dosage cards + nearest Kendras | `match_jan_aushadhi()`, `find_nearest_kendras()`, `POST /api/check-medicine`, `GET /api/nearby` ([utils/matching.py](utils/matching.py), [utils/health_logic.py](utils/health_logic.py)) |
 | **Surgery Bill Overcharging & 70+ Cover** | PM-JAY benchmark ratio (`>2.0x` outlier alert, *Case #SH-8841* 4.14×), mandatory scan check, auto-flag Age 70+ **Vay Vandana ₹5L** cover | `audit_surgery_quote()`, `POST /api/check-bill`, [data/pmjay_rates.json](data/pmjay_rates.json) |
@@ -37,7 +37,7 @@ uv run pytest -v
 uv run uvicorn main:app --host 127.0.0.1 --port 8080 --reload
 ```
 
-*(Set `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION=us-central1`, and `gcloud auth application-default login` for live Vertex AI Gemini voice/vision; optional `GOOGLE_MAPS_API_KEY` for live Places API results.)*
+*(Set `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION=us-central1`, and `gcloud auth application-default login` for live Vertex AI Gemini voice/vision. Voice defaults to `GEMINI_LIVE_MODEL=gemini-3.8-live` to support the selected Kannada voice language; optional `GOOGLE_MAPS_API_KEY` enables live Places API results.)*
 
 ## Cloud Run Deployment (`asia-south1`)
 
@@ -48,5 +48,5 @@ gcloud run deploy sahayata-health \
   --platform managed \
   --allow-unauthenticated \
   --port 8080 \
-  --set-env-vars GOOGLE_CLOUD_PROJECT=YOUR_PROJECT_ID,GOOGLE_CLOUD_LOCATION=us-central1,USE_LOCAL_DB=true
+  --set-env-vars GOOGLE_CLOUD_PROJECT=YOUR_PROJECT_ID,GOOGLE_CLOUD_LOCATION=us-central1,GEMINI_LIVE_MODEL=gemini-3.8-live,USE_LOCAL_DB=true
 ```
