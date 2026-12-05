@@ -542,6 +542,19 @@
     }
     .result-box.visible { display: block; }
 
+    .result-audio-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .result-audio-status {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
     .pii-banner {
       background: var(--success-soft);
       border: 1px solid #86efac;
@@ -914,6 +927,14 @@
       let ngoFilter = "all";
       const workspaceGrid = document.getElementById("workspace-grid");
       const HTML_LANGUAGES = { English: "en", Hindi: "hi", Telugu: "te", Kannada: "kn" };
+      const RESULT_SPEECH_LANGUAGES = {
+        English: "en-IN",
+        Hindi: "hi-IN",
+        Telugu: "te-IN",
+        Kannada: "kn-IN",
+      };
+      let activeResultUtterance = null;
+      let activeResultSpeakButton = null;
       const UI_TRANSLATIONS = {
         Hindi: {
           "SahayataHealth — Multilingual Voice Healthcare Financial Protection": "सहायता हेल्थ — बहुभाषी स्वास्थ्य वित्तीय सहायता",
@@ -1032,6 +1053,15 @@
           "In-Memory Only (Zero Disk Save) • Mode:": "केवल मेमोरी में (डिस्क पर सेव नहीं) • मोड:",
           "Audit Time:": "जाँच समय:",
           "✓ Copied!": "✓ कॉपी हुआ!",
+          "🔊 Listen to result": "🔊 परिणाम सुनें",
+          "Listen to result": "परिणाम सुनें",
+          "⏹ Stop listening": "⏹ सुनना रोकें",
+          "Playing result aloud.": "परिणाम सुनाया जा रहा है।",
+          "Playback stopped.": "सुनना रोक दिया गया।",
+          "Playback finished.": "सुनाना पूरा हुआ।",
+          "Audio playback is not available in this browser.": "इस ब्राउज़र में ऑडियो चलाना उपलब्ध नहीं है।",
+          "Audio playback failed. Try again.": "ऑडियो नहीं चल पाया। फिर से कोशिश करें।",
+          "No result text is available to read.": "सुनाने के लिए परिणाम का पाठ उपलब्ध नहीं है।",
           "Analyzing...": "जाँच हो रही है...",
           "Searching...": "खोज रहे हैं...",
           "Scanning...": "स्कैन हो रहा है...",
@@ -1162,6 +1192,15 @@
           "Audit Time:": "తనిఖీ సమయం:",
           "Spoken DPDP Act 2023 Consent Verified (uncheck to test HTTP 403 block)": "DPDP చట్టం 2023 స్పష్టమైన సమ్మతి ధృవీకరించబడింది (HTTP 403 పరీక్షకు ఎంపిక తీసేయండి)",
           "✓ Copied!": "✓ కాపీ అయింది!",
+          "🔊 Listen to result": "🔊 ఫలితాన్ని వినండి",
+          "Listen to result": "ఫలితాన్ని వినండి",
+          "⏹ Stop listening": "⏹ వినడం ఆపండి",
+          "Playing result aloud.": "ఫలితాన్ని చదివి వినిపిస్తోంది.",
+          "Playback stopped.": "వినిపించడం ఆపబడింది.",
+          "Playback finished.": "వినిపించడం పూర్తయింది.",
+          "Audio playback is not available in this browser.": "ఈ బ్రౌజర్‌లో ఆడియో ప్లేబ్యాక్ అందుబాటులో లేదు.",
+          "Audio playback failed. Try again.": "ఆడియో ప్లే కాలేదు. మళ్లీ ప్రయత్నించండి.",
+          "No result text is available to read.": "వినిపించడానికి ఫలిత వచనం అందుబాటులో లేదు.",
           "Analyzing...": "తనిఖీ చేస్తోంది...",
           "Searching...": "వెతుకుతోంది...",
           "Scanning...": "స్కాన్ చేస్తోంది...",
@@ -1291,6 +1330,15 @@
           "Audit Time:": "ಪರಿಶೀಲನೆ ಸಮಯ:",
           "Spoken DPDP Act 2023 Consent Verified (uncheck to test HTTP 403 block)": "DPDP ಕಾಯಿದೆ 2023 ಸ್ಪಷ್ಟ ಒಪ್ಪಿಗೆ ಪರಿಶೀಲಿಸಲಾಗಿದೆ (HTTP 403 ಪರೀಕ್ಷಿಸಲು ಗುರುತು ತೆಗೆಯಿರಿ)",
           "✓ Copied!": "✓ ನಕಲಿಸಲಾಗಿದೆ!",
+          "🔊 Listen to result": "🔊 ಫಲಿತಾಂಶವನ್ನು ಕೇಳಿ",
+          "Listen to result": "ಫಲಿತಾಂಶವನ್ನು ಕೇಳಿ",
+          "⏹ Stop listening": "⏹ ಕೇಳುವುದನ್ನು ನಿಲ್ಲಿಸಿ",
+          "Playing result aloud.": "ಫಲಿತಾಂಶವನ್ನು ಓದಿ ಕೇಳಿಸಲಾಗುತ್ತಿದೆ.",
+          "Playback stopped.": "ಓದುವುದನ್ನು ನಿಲ್ಲಿಸಲಾಗಿದೆ.",
+          "Playback finished.": "ಓದಿ ಕೇಳಿಸುವಿಕೆ ಮುಗಿದಿದೆ.",
+          "Audio playback is not available in this browser.": "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಆಡಿಯೊ ಪ್ಲೇಬ್ಯಾಕ್ ಲಭ್ಯವಿಲ್ಲ.",
+          "Audio playback failed. Try again.": "ಆಡಿಯೊ ಪ್ಲೇ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+          "No result text is available to read.": "ಓದಿ ಕೇಳಿಸಲು ಫಲಿತಾಂಶದ ಪಠ್ಯ ಲಭ್ಯವಿಲ್ಲ.",
           "Analyzing...": "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
           "Searching...": "ಹುಡುಕಲಾಗುತ್ತಿದೆ...",
           "Scanning...": "ಸ್ಕ್ಯಾನ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
@@ -1486,6 +1534,7 @@
           });
           btn.classList.add("active");
           btn.setAttribute("aria-pressed", "true");
+          if (activeResultUtterance) stopResultSpeech();
           selectedLanguage = btn.dataset.lang || "English";
           applyUiLanguage();
           appendTranscript("System", `Preferred voice language set to ${selectedLanguage}.`);
@@ -1559,6 +1608,113 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
+      }
+
+      function stopResultSpeech(statusMessage = "Playback stopped.") {
+        if (!activeResultUtterance) return;
+        const button = activeResultSpeakButton;
+        const status = button ? button.nextElementSibling : null;
+        activeResultUtterance = null;
+        activeResultSpeakButton = null;
+        window.speechSynthesis.cancel();
+        if (button) {
+          button.textContent = "🔊 Listen to result";
+          button.setAttribute("aria-pressed", "false");
+        }
+        if (status && statusMessage) status.textContent = statusMessage;
+      }
+
+      function addResultListenControl(resultElement) {
+        const controls = document.createElement("div");
+        controls.className = "result-audio-controls";
+
+        const button = document.createElement("button");
+        button.className = "btn btn-secondary btn-sm";
+        button.type = "button";
+        button.textContent = "🔊 Listen to result";
+        button.setAttribute("aria-label", "Listen to result");
+        button.setAttribute("aria-pressed", "false");
+
+        const status = document.createElement("span");
+        status.className = "result-audio-status";
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+
+        button.addEventListener("click", () => {
+          const speech = window.speechSynthesis;
+          if (
+            !speech ||
+            typeof speech.speak !== "function" ||
+            typeof window.SpeechSynthesisUtterance !== "function"
+          ) {
+            status.textContent = "Audio playback is not available in this browser.";
+            return;
+          }
+
+          if (activeResultSpeakButton === button) {
+            stopResultSpeech();
+            return;
+          }
+          if (activeResultUtterance) stopResultSpeech();
+
+          const resultText = resultElement.cloneNode(true);
+          resultText
+            .querySelectorAll(".result-audio-controls, button, input, label, .pii-banner, .consent-row")
+            .forEach((element) => element.remove());
+          const text = resultText.textContent.replace(/\s+/g, " ").trim();
+          if (!text) {
+            status.textContent = "No result text is available to read.";
+            return;
+          }
+
+          const utterance = new window.SpeechSynthesisUtterance(text);
+          utterance.lang = RESULT_SPEECH_LANGUAGES[selectedLanguage] || "en-IN";
+          const locale = utterance.lang.toLowerCase();
+          const languageCode = locale.split("-")[0];
+          const voices = typeof speech.getVoices === "function" ? speech.getVoices() : [];
+          const voice =
+            voices.find((item) => item.lang.toLowerCase() === locale) ||
+            voices.find((item) => item.lang.toLowerCase().split("-")[0] === languageCode);
+          if (voice) utterance.voice = voice;
+
+          activeResultUtterance = utterance;
+          activeResultSpeakButton = button;
+          button.textContent = "⏹ Stop listening";
+          button.setAttribute("aria-pressed", "true");
+          status.textContent = "Playing result aloud.";
+
+          utterance.onend = () => {
+            if (activeResultUtterance !== utterance) return;
+            activeResultUtterance = null;
+            activeResultSpeakButton = null;
+            button.textContent = "🔊 Listen to result";
+            button.setAttribute("aria-pressed", "false");
+            status.textContent = "Playback finished.";
+          };
+          utterance.onerror = (event) => {
+            if (activeResultUtterance !== utterance) return;
+            activeResultUtterance = null;
+            activeResultSpeakButton = null;
+            button.textContent = "🔊 Listen to result";
+            button.setAttribute("aria-pressed", "false");
+            status.textContent = "Audio playback failed. Try again.";
+            console.error("Result speech synthesis failed:", event.error);
+          };
+
+          try {
+            speech.speak(utterance);
+          } catch (error) {
+            activeResultUtterance = null;
+            activeResultSpeakButton = null;
+            button.textContent = "🔊 Listen to result";
+            button.setAttribute("aria-pressed", "false");
+            status.textContent = "Audio playback failed. Try again.";
+            console.error("Unable to start result speech playback:", error);
+          }
+        });
+
+        controls.append(button, status);
+        resultElement.prepend(controls);
       }
 
       // ---------- Transcript & Agent Activity Log ----------
@@ -2021,6 +2177,7 @@
       checkBillBtn.addEventListener("click", async () => {
         const text = billInput.value.trim();
         if (!text) return;
+        if (activeResultUtterance) stopResultSpeech();
         checkBillBtn.disabled = true;
         checkBillBtn.textContent = "Analyzing...";
         try {
@@ -2091,6 +2248,7 @@
             <p style="margin:0 0 8px; font-size:0.88rem;"><strong>TPA Decoding:</strong> ${escapeHtml(data.tpa_rejection_decoding)}</p>
             ${metricsHtml}${irdaiHtml}${consentHtml}
           `;
+          addResultListenControl(billResult);
           billResult.classList.add("visible");
 
           if (irdai) {
@@ -2159,6 +2317,7 @@
       checkMedicineBtn.addEventListener("click", async () => {
         const text = medicineInput.value.trim();
         if (!text) return;
+        if (activeResultUtterance) stopResultSpeech();
         checkMedicineBtn.disabled = true;
         checkMedicineBtn.textContent = "Searching...";
         try {
@@ -2202,6 +2361,7 @@
             ${rowsHtml ? `<table><thead><tr><th>Brand</th><th>Generic Molecule</th><th>MRP</th><th>PMBJP</th><th>Savings</th><th>Dosage Card</th></tr></thead><tbody>${rowsHtml}</tbody></table>` : ""}
             ${kendraHtml ? `<div style="margin-top:10px; font-size:0.83rem;"><strong>Nearest Jan Aushadhi Kendras:</strong><ul style="margin:4px 0 0; padding-left:18px;">${kendraHtml}</ul></div>` : ""}
           `;
+          addResultListenControl(medicineResult);
           medicineResult.classList.add("visible");
         } catch (err) {
           medicineResult.innerHTML = `<p style="color:var(--danger); margin:0;">Error: ${escapeHtml(err.message)}</p>`;
@@ -2227,6 +2387,7 @@
       });
 
       runOcrBtn.addEventListener("click", async () => {
+        if (activeResultUtterance) stopResultSpeech();
         const form = new FormData();
         if (ocrFileInput.files[0]) form.append("file", ocrFileInput.files[0]);
         form.append("specimen_text", ocrSpecimenInput.value.trim());
@@ -2265,6 +2426,7 @@
             ${noticeHtml}${blockedHtml}
             ${medsHtml ? `<table><thead><tr><th>Verified Line</th><th>Generic</th><th>Jan Aushadhi</th><th>Sun/Moon Card</th></tr></thead><tbody>${medsHtml}</tbody></table>` : "<p style='font-size:0.84rem; margin:0;'>No verified medicine matches.</p>"}
           `;
+          addResultListenControl(ocrResult);
           ocrResult.classList.add("visible");
         } catch (err) {
           ocrResult.innerHTML = `<p style="color:var(--danger); margin:0;">Error: ${escapeHtml(err.message)}</p>`;
