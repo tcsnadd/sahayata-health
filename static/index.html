@@ -59,10 +59,9 @@
 
     /* Header */
     .header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
       gap: 12px;
       margin-bottom: 12px;
     }
@@ -71,6 +70,8 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
+      min-height: 55px;
     }
 
     .brand-logo {
@@ -90,10 +91,11 @@
     .brand p { margin: 0; font-size: 0.84rem; color: var(--muted); }
 
     .header-controls {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 10px;
-      align-items: center;
+      align-items: start;
+      min-width: 0;
     }
 
     .pill-group {
@@ -106,6 +108,65 @@
       border-radius: 999px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
       flex-wrap: wrap;
+    }
+
+    .header-controls > .pill-group {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .header-controls .view-mode-group {
+      justify-self: start;
+      min-height: 37px;
+    }
+
+    .header-controls .language-group {
+      justify-self: end;
+      flex-wrap: nowrap;
+    }
+
+    .header-controls .language-group .pill-label {
+      flex: 0 0 76px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1024px) {
+      .header-controls {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .header-controls .language-group {
+        justify-self: start;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-controls .view-mode-group {
+        min-height: 68px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .brand {
+        min-height: 75px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .header-controls .view-mode-group {
+        min-height: 99px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .brand {
+        min-height: 95px;
+      }
+
+      .header-controls .view-mode-group {
+        min-height: 117px;
+      }
     }
 
     .pill-label {
@@ -636,13 +697,13 @@
       </div>
 
       <div class="header-controls">
-        <div class="pill-group" role="group" aria-label="View mode">
+        <div class="pill-group view-mode-group" role="group" aria-label="View mode">
           <button class="pill-btn" data-view="patient" aria-pressed="false" type="button">Patient Mobile View</button>
           <button class="pill-btn" data-view="ngo" aria-pressed="false" type="button">Helpdesk &amp; NGO Dashboard</button>
           <button class="pill-btn view-active" data-view="split" aria-pressed="true" type="button">● Split-Screen Demo</button>
         </div>
 
-        <div class="pill-group" role="group" aria-label="Language selector">
+        <div class="pill-group language-group" role="group" aria-label="Language selector">
           <span class="pill-label">Language:</span>
           <button class="pill-btn active" data-lang="English" aria-pressed="true" type="button">English</button>
           <button class="pill-btn" data-lang="Hindi" aria-pressed="false" type="button">हिंदी</button>
