@@ -465,6 +465,15 @@ def test_static_ui_accessibility_and_features(client: TestClient) -> None:
         "copy-doctor-letter-btn",
         "print-rescue-btn",
         "Case #SH-8841",
+        'aria-label="Quick Healthcare Audit Tools"',
+        'aria-controls="bill-tab"',
+        'aria-labelledby="bill-tab-button"',
+        'id="bill-input-error"',
+        'id="medicine-input-error"',
+        'id="ocr-input-error"',
+        "Please enter the hospital quote, procedure, or TPA denial.",
+        "Please enter a medicine name or prescription text.",
+        "Upload a document or enter specimen OCR text.",
     ):
         assert token in html
 

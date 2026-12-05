@@ -215,10 +215,12 @@
     /* Split Layout */
     .workspace-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
       gap: 18px;
       align-items: start;
     }
+
+    .workspace-grid > * { min-width: 0; }
 
     .workspace-grid.patient-only { grid-template-columns: 1fr; }
     .workspace-grid.patient-only .ngo-panel { display: none; }
@@ -226,7 +228,7 @@
     .workspace-grid.ngo-only .patient-panel { display: none; }
 
     @media (max-width: 980px) {
-      .workspace-grid { grid-template-columns: 1fr; }
+      .workspace-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     .card {
@@ -479,11 +481,12 @@
     /* Tabs */
     .tabs-header {
       display: flex;
-      gap: 8px;
+      gap: 4px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+      padding: 0;
       margin-bottom: 14px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
     }
 
     .tab-btn {
@@ -497,14 +500,46 @@
       cursor: pointer;
     }
 
+    .tabs-header .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 11px 16px 9px;
+      border-radius: 8px 8px 0 0;
+      white-space: nowrap;
+    }
+
+    .tabs-header .tab-btn:hover:not(.active) {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
     .tab-btn.active {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
     }
 
+    .tabs-header .tab-btn.active {
+      background: transparent;
+      border-color: transparent;
+      border-bottom-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
+
+    .field-error {
+      display: block;
+      color: var(--danger);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin: -4px 0 10px;
+    }
+    .field-error[hidden] { display: none; }
 
     textarea, input[type="text"], input[type="number"], select {
       width: 100%;
@@ -817,24 +852,25 @@
 
         <!-- Quick Demo Tabs -->
         <section class="card" aria-label="Quick Healthcare Audit Tools">
-          <div class="tabs-header" role="tablist">
-            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="bill-tab" type="button">
+          <div class="tabs-header" role="tablist" aria-label="Quick Healthcare Audit Tools">
+            <button id="bill-tab-button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="bill-tab" data-tab="bill-tab" type="button">
               🏥 Check Surgery Bill / TPA Rejection
             </button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-tab="medicine-tab" type="button">
+            <button id="medicine-tab-button" class="tab-btn" role="tab" aria-selected="false" aria-controls="medicine-tab" data-tab="medicine-tab" type="button">
               💊 Find Jan Aushadhi Generic
             </button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-tab="ocr-tab" type="button">
+            <button id="ocr-tab-button" class="tab-btn" role="tab" aria-selected="false" aria-controls="ocr-tab" data-tab="ocr-tab" type="button">
               📷 Scan / Specimen OCR Gate
             </button>
           </div>
 
           <!-- Tab A: Surgery Bill / TPA Rejection -->
-          <div id="bill-tab" class="tab-panel active" role="tabpanel">
+          <div id="bill-tab" class="tab-panel active" role="tabpanel" aria-labelledby="bill-tab-button">
             <label for="bill-input" style="display:block; font-weight:700; font-size:0.88rem; margin-bottom:6px;">
               Paste hospital quote, patient age, procedure, or TPA denial:
             </label>
-            <textarea id="bill-input" placeholder="e.g., Age 72, ₹1,20,000 Cataract Surgery / Angioplasty quote..."></textarea>
+            <textarea id="bill-input" required aria-describedby="bill-input-error" placeholder="e.g., Age 72, ₹1,20,000 Cataract Surgery / Angioplasty quote..."></textarea>
+            <p id="bill-input-error" class="field-error" role="alert" hidden></p>
             <div class="inline-fields">
               <input id="bill-city-input" type="text" value="Bengaluru" aria-label="Patient city" placeholder="City (e.g. Bengaluru, Hyderabad)" />
               <input id="bill-age-input" type="number" min="0" max="120" aria-label="Patient age" placeholder="Patient Age (auto-detected if in text)" />
@@ -852,11 +888,12 @@
           </div>
 
           <!-- Tab B: Jan Aushadhi Generic -->
-          <div id="medicine-tab" class="tab-panel" role="tabpanel">
+          <div id="medicine-tab" class="tab-panel" role="tabpanel" aria-labelledby="medicine-tab-button">
             <label for="medicine-input" style="display:block; font-weight:700; font-size:0.88rem; margin-bottom:6px;">
               Enter branded medicine(s), dosage, or prescription text:
             </label>
-            <textarea id="medicine-input" placeholder="e.g., Augmentin 625, Pan-D (1-0-1)"></textarea>
+            <textarea id="medicine-input" required aria-describedby="medicine-input-error" placeholder="e.g., Augmentin 625, Pan-D (1-0-1)"></textarea>
+            <p id="medicine-input-error" class="field-error" role="alert" hidden></p>
             <div class="form-actions">
               <button id="check-medicine-btn" class="btn btn-primary" type="button">Find Jan Aushadhi + Kendras</button>
               <button id="sample-medicine-btn" class="btn btn-secondary btn-sm" type="button">
@@ -870,13 +907,14 @@
           </div>
 
           <!-- Tab C: Multimodal OCR + Confidence Gate -->
-          <div id="ocr-tab" class="tab-panel" role="tabpanel">
+          <div id="ocr-tab" class="tab-panel" role="tabpanel" aria-labelledby="ocr-tab-button">
             <label for="ocr-file-input" style="display:block; font-weight:700; font-size:0.88rem; margin-bottom:6px;">
               Upload Prescription / Quote / TPA Image (in-memory only, zero disk save) or test Specimen OCR:
             </label>
-            <input id="ocr-file-input" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" style="margin-bottom:10px;" />
+            <input id="ocr-file-input" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" aria-describedby="ocr-input-error" style="margin-bottom:10px;" />
             <label for="ocr-specimen-input" style="display:block; font-weight:700; font-size:0.84rem; margin-bottom:4px;">Specimen OCR lines (optional):</label>
-            <textarea id="ocr-specimen-input" placeholder="Optional specimen OCR lines (e.g. Augmentin 625 1-0-1 [conf:0.94])"></textarea>
+            <textarea id="ocr-specimen-input" aria-describedby="ocr-input-error" placeholder="Optional specimen OCR lines (e.g. Augmentin 625 1-0-1 [conf:0.94])"></textarea>
+            <p id="ocr-input-error" class="field-error" role="alert" hidden></p>
             <div class="form-actions">
               <button id="run-ocr-btn" class="btn btn-primary" type="button">Run In-Memory OCR &amp; Safety Gate</button>
               <button id="sample-ocr-btn" class="btn btn-secondary btn-sm" type="button">
@@ -1057,6 +1095,9 @@
           "🔊 Listen to result": "🔊 परिणाम सुनें",
           "Listen to result": "परिणाम सुनें",
           "⏹ Stop listening": "⏹ सुनना रोकें",
+          "Please enter the hospital quote, procedure, or TPA denial.": "कृपया अस्पताल का बिल, प्रक्रिया या TPA अस्वीकृति दर्ज करें।",
+          "Please enter a medicine name or prescription text.": "कृपया दवा का नाम या प्रिस्क्रिप्शन लिखें।",
+          "Upload a document or enter specimen OCR text.": "कृपया दस्तावेज़ अपलोड करें या नमूना OCR पाठ दर्ज करें।",
           "Translating result...": "परिणाम का अनुवाद हो रहा है...",
           "Playing result aloud.": "परिणाम सुनाया जा रहा है।",
           "Result translation unavailable. Try again.": "परिणाम का अनुवाद उपलब्ध नहीं है। फिर से कोशिश करें।",
@@ -1198,6 +1239,9 @@
           "🔊 Listen to result": "🔊 ఫలితాన్ని వినండి",
           "Listen to result": "ఫలితాన్ని వినండి",
           "⏹ Stop listening": "⏹ వినడం ఆపండి",
+          "Please enter the hospital quote, procedure, or TPA denial.": "దయచేసి ఆసుపత్రి బిల్లు, ప్రక్రియ లేదా TPA తిరస్కరణను నమోదు చేయండి.",
+          "Please enter a medicine name or prescription text.": "దయచేసి మందు పేరు లేదా ప్రిస్క్రిప్షన్ వచనాన్ని నమోదు చేయండి.",
+          "Upload a document or enter specimen OCR text.": "దయచేసి పత్రాన్ని అప్‌లోడ్ చేయండి లేదా నమూనా OCR వచనాన్ని నమోదు చేయండి.",
           "Translating result...": "ఫలితాన్ని అనువదిస్తోంది...",
           "Playing result aloud.": "ఫలితాన్ని చదివి వినిపిస్తోంది.",
           "Result translation unavailable. Try again.": "ఫలిత అనువాదం అందుబాటులో లేదు. మళ్లీ ప్రయత్నించండి.",
@@ -1338,6 +1382,9 @@
           "🔊 Listen to result": "🔊 ಫಲಿತಾಂಶವನ್ನು ಕೇಳಿ",
           "Listen to result": "ಫಲಿತಾಂಶವನ್ನು ಕೇಳಿ",
           "⏹ Stop listening": "⏹ ಕೇಳುವುದನ್ನು ನಿಲ್ಲಿಸಿ",
+          "Please enter the hospital quote, procedure, or TPA denial.": "ದಯವಿಟ್ಟು ಆಸ್ಪತ್ರೆ ಬಿಲ್, ಚಿಕಿತ್ಸೆ ಅಥವಾ TPA ನಿರಾಕರಣೆಯನ್ನು ನಮೂದಿಸಿ.",
+          "Please enter a medicine name or prescription text.": "ದಯವಿಟ್ಟು ಔಷಧದ ಹೆಸರು ಅಥವಾ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಪಠ್ಯವನ್ನು ನಮೂದಿಸಿ.",
+          "Upload a document or enter specimen OCR text.": "ದಯವಿಟ್ಟು ದಾಖಲೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಮಾದರಿ OCR ಪಠ್ಯವನ್ನು ನಮೂದಿಸಿ.",
           "Translating result...": "ಫಲಿತಾಂಶವನ್ನು ಅನುವಾದಿಸಲಾಗುತ್ತಿದೆ...",
           "Playing result aloud.": "ಫಲಿತಾಂಶವನ್ನು ಓದಿ ಕೇಳಿಸಲಾಗುತ್ತಿದೆ.",
           "Result translation unavailable. Try again.": "ಫಲಿತಾಂಶದ ಅನುವಾದ ಲಭ್ಯವಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
@@ -1541,7 +1588,7 @@
           });
           btn.classList.add("active");
           btn.setAttribute("aria-pressed", "true");
-          if (activeResultUtterance) stopResultSpeech();
+          if (activeResultUtterance || activeResultTranslationController) stopResultSpeech();
           selectedLanguage = btn.dataset.lang || "English";
           applyUiLanguage();
           appendTranscript("System", `Preferred voice language set to ${selectedLanguage}.`);
@@ -1617,6 +1664,19 @@
           .replace(/"/g, "&quot;");
       }
 
+      function showInputError(input, errorElement, message) {
+        input.setAttribute("aria-invalid", "true");
+        errorElement.textContent = message;
+        errorElement.hidden = false;
+        input.focus();
+      }
+
+      function clearInputError(input, errorElement) {
+        input.removeAttribute("aria-invalid");
+        errorElement.textContent = "";
+        errorElement.hidden = true;
+      }
+
       function stopResultSpeech(statusMessage = "Playback stopped.") {
         if (!activeResultUtterance && !activeResultTranslationController) return;
         const button = activeResultSpeakButton;
@@ -1665,7 +1725,7 @@
             stopResultSpeech();
             return;
           }
-          if (activeResultUtterance) stopResultSpeech();
+          if (activeResultUtterance || activeResultTranslationController) stopResultSpeech();
 
           const resultText = resultElement.cloneNode(true);
           resultText
@@ -2204,6 +2264,7 @@
 
       // ---------- Tab A: Surgery Bill, Vay Vandana 70+, IRDAI Rescue & DPDP NGO Link ----------
       const billInput = document.getElementById("bill-input");
+      const billInputError = document.getElementById("bill-input-error");
       const billCityInput = document.getElementById("bill-city-input");
       const billAgeInput = document.getElementById("bill-age-input");
       const billResult = document.getElementById("bill-result");
@@ -2212,6 +2273,8 @@
       const sampleSh8841Btn = document.getElementById("sample-sh8841-btn");
       let lastBillAudit = null;
 
+      billInput.addEventListener("input", () => clearInputError(billInput, billInputError));
+
       sampleBillBtn.addEventListener("click", () => {
         billAgeInput.value = "72";
         billCityInput.value = "Bengaluru";
@@ -2219,6 +2282,7 @@
           "Patient Rajesh Kumar (Age 72) | Aadhaar: 4321 8765 1098 | Mobile: +91 9876543210 | Policy No: POL-2025-449911\n" +
           "Private hospital quoted ₹1,20,000 for Cataract Surgery / Coronary Angioplasty (single stent). " +
           "TPA flagged Clause 4.1 waiting period and asked for stent sticker barcode and pre-op CAG report.";
+        clearInputError(billInput, billInputError);
       });
 
       sampleSh8841Btn.addEventListener("click", () => {
@@ -2228,12 +2292,17 @@
           "Patient A.K. (Age 72, Bengaluru) | Aadhaar: 1234 5678 1234 | Mobile: +91 9811122321\n" +
           "Quoted ₹1,45,000 for Laparoscopic Cholecystectomy (Gallbladder Removal). " +
           "Missing Ultrasound Scan; TPA raised Clause 4.1 denial.";
+        clearInputError(billInput, billInputError);
       });
 
       checkBillBtn.addEventListener("click", async () => {
         const text = billInput.value.trim();
-        if (!text) return;
-        if (activeResultUtterance) stopResultSpeech();
+        if (!text) {
+          showInputError(billInput, billInputError, "Please enter the hospital quote, procedure, or TPA denial.");
+          return;
+        }
+        clearInputError(billInput, billInputError);
+        if (activeResultUtterance || activeResultTranslationController) stopResultSpeech();
         checkBillBtn.disabled = true;
         checkBillBtn.textContent = "Analyzing...";
         try {
@@ -2357,23 +2426,32 @@
 
       // ---------- Tab B: Jan Aushadhi + Sun/Moon Cards + Nearest Kendras ----------
       const medicineInput = document.getElementById("medicine-input");
+      const medicineInputError = document.getElementById("medicine-input-error");
       const medicineResult = document.getElementById("medicine-result");
       const checkMedicineBtn = document.getElementById("check-medicine-btn");
       const sampleMedicineBtn = document.getElementById("sample-medicine-btn");
       const sampleGalvusBtn = document.getElementById("sample-galvus-btn");
 
+      medicineInput.addEventListener("input", () => clearInputError(medicineInput, medicineInputError));
+
       sampleMedicineBtn.addEventListener("click", () => {
         medicineInput.value = "Augmentin 625, Pan-D (1-0-1)";
+        clearInputError(medicineInput, medicineInputError);
       });
 
       sampleGalvusBtn.addEventListener("click", () => {
         medicineInput.value = "Galvus Met 50/500, Glycomet GP 1 (Morning + Night)";
+        clearInputError(medicineInput, medicineInputError);
       });
 
       checkMedicineBtn.addEventListener("click", async () => {
         const text = medicineInput.value.trim();
-        if (!text) return;
-        if (activeResultUtterance) stopResultSpeech();
+        if (!text) {
+          showInputError(medicineInput, medicineInputError, "Please enter a medicine name or prescription text.");
+          return;
+        }
+        clearInputError(medicineInput, medicineInputError);
+        if (activeResultUtterance || activeResultTranslationController) stopResultSpeech();
         checkMedicineBtn.disabled = true;
         checkMedicineBtn.textContent = "Searching...";
         try {
@@ -2431,22 +2509,33 @@
       // ---------- Tab C: Document OCR & <0.75 Confidence Gate ----------
       const ocrFileInput = document.getElementById("ocr-file-input");
       const ocrSpecimenInput = document.getElementById("ocr-specimen-input");
+      const ocrInputError = document.getElementById("ocr-input-error");
       const ocrResult = document.getElementById("ocr-result");
       const runOcrBtn = document.getElementById("run-ocr-btn");
       const sampleOcrBtn = document.getElementById("sample-ocr-btn");
+
+      ocrFileInput.addEventListener("change", () => clearInputError(ocrSpecimenInput, ocrInputError));
+      ocrSpecimenInput.addEventListener("input", () => clearInputError(ocrSpecimenInput, ocrInputError));
 
       sampleOcrBtn.addEventListener("click", () => {
         ocrSpecimenInput.value =
           "Augmentin 625 1-0-1 [conf:0.94]\n" +
           "Telma 40 0-0-1 [conf:0.89]\n" +
           "Blurry handwritten capsule 500mg [conf:0.54]";
+        clearInputError(ocrSpecimenInput, ocrInputError);
       });
 
       runOcrBtn.addEventListener("click", async () => {
-        if (activeResultUtterance) stopResultSpeech();
+        const specimenText = ocrSpecimenInput.value.trim();
+        if (!ocrFileInput.files[0] && !specimenText) {
+          showInputError(ocrSpecimenInput, ocrInputError, "Upload a document or enter specimen OCR text.");
+          return;
+        }
+        clearInputError(ocrSpecimenInput, ocrInputError);
+        if (activeResultUtterance || activeResultTranslationController) stopResultSpeech();
         const form = new FormData();
         if (ocrFileInput.files[0]) form.append("file", ocrFileInput.files[0]);
-        form.append("specimen_text", ocrSpecimenInput.value.trim());
+        form.append("specimen_text", specimenText);
         form.append("city", billCityInput.value.trim() || "Bengaluru");
 
         runOcrBtn.disabled = true;
