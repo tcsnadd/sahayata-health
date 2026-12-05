@@ -6,7 +6,7 @@
 
 | Hackathon Problem Need | Solution Feature | Implementation |
 |---|---|---|
-| **Literacy & Language Barriers** | Real-time voice in **English, Hindi, Telugu, Kannada** with native barge-in & live 16kHz mic meter | `WS /ws/voice` in [main.py](main.py), Web Audio 16kHz/24kHz UI in [static/index.html](static/index.html) |
+| **Literacy & Language Barriers** | UI controls, form labels, placeholders, accessibility names and voice preference support **English, Hindi, Telugu, Kannada**; real-time voice includes native barge-in & a live 16kHz mic meter | Locale switching and page `lang` in [static/index.html](static/index.html), `WS /ws/voice` in [main.py](main.py), Web Audio 16kHz/24kHz UI in [static/index.html](static/index.html) |
 | **Transparent Voice Performance** | Server-side first-byte latency meter (`Response Latency: XXX ms`), audit timing & Agent Activity Log | `_gemini_to_browser` in [main.py](main.py), telemetry box in [static/index.html](static/index.html) |
 | **Medicine Overcharging** | Exact salt & PMBJP lookup (e.g., *Galvus Met 50/500* ₹280→₹48, *Glycomet-GP 1* ₹195→₹27) + localized Sun/Moon dosage cards + nearest Kendras | `match_jan_aushadhi()`, `find_nearest_kendras()`, `POST /api/check-medicine`, `GET /api/nearby` ([utils/matching.py](utils/matching.py), [utils/health_logic.py](utils/health_logic.py)) |
 | **Surgery Bill Overcharging & 70+ Cover** | PM-JAY benchmark ratio (`>2.0x` outlier alert, *Case #SH-8841* 4.14×), mandatory scan check, auto-flag Age 70+ **Vay Vandana ₹5L** cover | `audit_surgery_quote()`, `POST /api/check-bill`, [data/pmjay_rates.json](data/pmjay_rates.json) |

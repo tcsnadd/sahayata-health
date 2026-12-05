@@ -852,6 +852,555 @@
       let selectedLanguage = "English";
       let ngoFilter = "all";
       const workspaceGrid = document.getElementById("workspace-grid");
+      const HTML_LANGUAGES = { English: "en", Hindi: "hi", Telugu: "te", Kannada: "kn" };
+      const UI_TRANSLATIONS = {
+        Hindi: {
+          "SahayataHealth — Multilingual Voice Healthcare Financial Protection": "सहायता हेल्थ — बहुभाषी स्वास्थ्य वित्तीय सहायता",
+          "View mode": "दृश्य मोड",
+          "Language selector": "भाषा चुनें",
+          "Medical and Insurance Disclaimer": "चिकित्सा और बीमा अस्वीकरण",
+          "Patient Mobile View": "रोगी मोबाइल दृश्य",
+          "Helpdesk & NGO Dashboard": "हेल्पडेस्क और NGO डैशबोर्ड",
+          "Split-Screen Demo": "स्प्लिट-स्क्रीन डेमो",
+          "● Split-Screen Demo": "● स्प्लिट-स्क्रीन डेमो",
+          "Language:": "भाषा:",
+          "Multilingual Voice-First Medical Debt Protection, PM-JAY Audit & Jan Aushadhi Savings": "बहुभाषी वॉइस सहायता, PM-JAY बिल जाँच और जन औषधि बचत",
+          "Non-Advisory Medical & Insurance Disclaimer:": "चिकित्सा और बीमा संबंधी सूचना (सलाह नहीं):",
+          "SahayataHealth provides informational price benchmarks (Ayushman Bharat PM-JAY, Vay Vandana 70+, & Jan Aushadhi) and IRDAI 2024 TPA checklists only. It never diagnoses or prescribes; emergencies route to 108/ER and blurred OCR lines require pharmacist verification.": "सहायता हेल्थ केवल आयुष्मान भारत PM-JAY, वय वंदना 70+ और जन औषधि की मूल्य जानकारी तथा IRDAI 2024 TPA जाँच-सूची देता है। यह निदान या दवा नहीं बताता। आपात स्थिति में 108/आपातकालीन कक्ष जाएँ; अस्पष्ट OCR पर्चे की फार्मासिस्ट से पुष्टि करें।",
+          "Live Voice Assistant (16kHz PCM)": "लाइव वॉइस सहायक (16kHz PCM)",
+          "Speak in Telugu, Hindi, Kannada, or English. Start speaking mid-sentence for instant barge-in cutoff.": "तेलुगु, हिंदी, कन्नड़ या अंग्रेज़ी में बोलें। सहायक की बात के बीच बोलकर उसे तुरंत रोकें।",
+          "Idle": "निष्क्रिय",
+          "Connecting...": "कनेक्ट हो रहा है...",
+          "Listening...": "सुन रहा है...",
+          "Speaking...": "बोल रहा है...",
+          "Interrupted / Barge-In!": "बीच में रोका गया!",
+          "🎙️ Start Mic": "🎙️ माइक्रोफ़ोन शुरू करें",
+          "⏹️ Stop Mic": "⏹️ माइक्रोफ़ोन रोकें",
+          "✋ Interrupt / Barge-In": "✋ बीच में रोकें",
+          "16kHz Microphone Audio Stream Level": "16kHz माइक्रोफ़ोन ऑडियो स्तर",
+          "16kHz PCM: Idle": "16kHz PCM: निष्क्रिय",
+          "Live Telemetry (Voice TTFT • Audit • Barge-In)": "लाइव जानकारी (आवाज़ की देरी • जाँच • बीच में रोकना)",
+          "Response Latency: --- ms": "जवाब की देरी: --- ms",
+          "Audit: -- s": "जाँच: -- सेकंड",
+          "WebSocket: Disconnected": "WebSocket: डिस्कनेक्ट",
+          "Barge-In: READY (0)": "बीच में रोकना: तैयार (0)",
+          "Try asking:": "यह पूछकर देखें:",
+          "Click": "क्लिक करें",
+          "Start Mic": "माइक्रोफ़ोन शुरू करें",
+          "to open the Gemini Live voice session on": "Gemini Live वॉइस सत्र शुरू करने के लिए",
+          "\"Cataract PM-JAY rate?\"": "\"मोतियाबिंद की PM-JAY दर?\"",
+          "Agent Activity Log": "एजेंट गतिविधि लॉग",
+          "0 tool calls": "0 टूल कॉल",
+          "Waiting for live agent tool calls (": "लाइव एजेंट टूल कॉल की प्रतीक्षा...",
+          "Quick Healthcare Audit Tools": "त्वरित स्वास्थ्य जाँच उपकरण",
+          "🏥 Check Surgery Bill / TPA Rejection": "🏥 सर्जरी बिल / TPA अस्वीकृति जाँचें",
+          "💊 Find Jan Aushadhi Generic": "💊 जन औषधि विकल्प खोजें",
+          "📷 Scan / Specimen OCR Gate": "📷 स्कैन / OCR सुरक्षा जाँच",
+          "Paste hospital quote, patient age, procedure, or TPA denial:": "अस्पताल का अनुमान, रोगी की आयु, प्रक्रिया या TPA अस्वीकृति लिखें:",
+          "e.g., Age 72, ₹1,20,000 Cataract Surgery / Angioplasty quote...": "उदा. आयु 72, ₹1,20,000 मोतियाबिंद सर्जरी / एंजियोप्लास्टी का अनुमान...",
+          "Patient city": "रोगी का शहर",
+          "City (e.g. Bengaluru, Hyderabad)": "शहर (जैसे बेंगलुरु, हैदराबाद)",
+          "Patient age": "रोगी की आयु",
+          "Patient Age (auto-detected if in text)": "रोगी की आयु (पाठ से स्वतः पहचानी जाएगी)",
+          "Analyze Bill & Cashless Rescue": "बिल जाँचें और कैशलेस सहायता पाएं",
+          "Load ₹1,20,000 Cataract/Angioplasty + 72yr + Aadhaar": "₹1,20,000 बिल + आयु 72 + आधार का नमूना भरें",
+          "Load Case #SH-8841 (₹1.45L Cholecystectomy, Age 72)": "केस #SH-8841 नमूना भरें (पित्ताशय सर्जरी, आयु 72)",
+          "Enter branded medicine(s), dosage, or prescription text:": "ब्रांडेड दवा, खुराक या पर्चे का पाठ दर्ज करें:",
+          "e.g., Augmentin 625, Pan-D (1-0-1)": "उदा. Augmentin 625, Pan-D (1-0-1)",
+          "Find Jan Aushadhi + Kendras": "जन औषधि विकल्प और केंद्र खोजें",
+          "Load Augmentin 625 + Pan-D Sample": "Augmentin 625 + Pan-D का नमूना भरें",
+          "Load Galvus Met 50/500 + Glycomet GP 1": "Galvus Met 50/500 + Glycomet GP 1 का नमूना भरें",
+          "Upload Prescription / Quote / TPA Image (in-memory only, zero disk save) or test Specimen OCR:": "पर्चा / बिल / TPA छवि अपलोड करें (केवल मेमोरी में) या नमूना OCR जाँचें:",
+          "Specimen OCR lines (optional):": "नमूना OCR पंक्तियाँ (वैकल्पिक):",
+          "Optional specimen OCR lines (e.g. Augmentin 625 1-0-1 [conf:0.94])": "वैकल्पिक OCR पंक्तियाँ (जैसे Augmentin 625 1-0-1 [conf:0.94])",
+          "Run In-Memory OCR & Safety Gate": "मेमोरी में OCR और सुरक्षा जाँच चलाएँ",
+          "Load Specimen with Blurry Line (< 0.75 Gate)": "धुंधली पंक्ति वाला नमूना भरें (< 0.75 सीमा)",
+          "Live Helpdesk & NGO Dashboard": "लाइव हेल्पडेस्क और NGO डैशबोर्ड",
+          "DPDP-masked cases • Live 3s sync • 1-Click Doctor Audit": "DPDP-मास्क किए केस • हर 3 सेकंड में अपडेट • एक-क्लिक डॉक्टर जाँच",
+          "↻ Sync": "↻ अपडेट करें",
+          "↺ Demo Cases": "↺ डेमो केस",
+          "NGO queue filters": "NGO कतार फ़िल्टर",
+          "NGO Doctor Queue": "NGO डॉक्टर कतार",
+          "Ayushman Desk": "आयुष्मान डेस्क",
+          "Cashless & NGO": "कैशलेस और NGO",
+          "No active cases yet. Audit a surgery bill on the left and click": "अभी कोई सक्रिय केस नहीं है। बाईं ओर सर्जरी बिल जाँचें और क्लिक करें",
+          "Consent: Auto-Link NGO": "सहमति: NGO से जोड़ें",
+          "Benchmark Summary:": "बेंचमार्क सारांश:",
+          "TPA Decoding:": "TPA अस्वीकृति विवरण:",
+          "IRDAI 2024 Cashless Rescue:": "IRDAI 2024 कैशलेस सहायता:",
+          "Compared Quote": "तुलनात्मक अनुमान",
+          "Variance vs PM-JAY": "PM-JAY से अंतर",
+          "📄 Treating Doctor Necessity Letter & GRO Appeal Drafts": "📄 डॉक्टर का आवश्यकता पत्र और GRO अपील",
+          "📋 Copy Doctor Letter": "📋 डॉक्टर पत्र कॉपी करें",
+          "📋 Copy GRO Appeal": "📋 GRO अपील कॉपी करें",
+          "🖨️ Print Letters": "🖨️ पत्र प्रिंट करें",
+          "Branded Total": "ब्रांडेड दवाओं का कुल",
+          "Jan Aushadhi Total": "जन औषधि का कुल",
+          "Instant Savings": "तुरंत बचत",
+          "BRAND": "ब्रांड",
+          "Brand": "ब्रांड",
+          "Generic Molecule": "जेनेरिक घटक",
+          "Savings": "बचत",
+          "Dosage Card": "खुराक कार्ड",
+          "Nearest Jan Aushadhi Kendras:": "निकटतम जन औषधि केंद्र:",
+          "GENERIC MOLECULE": "जेनेरिक घटक",
+          "MRP": "अधिकतम खुदरा मूल्य",
+          "PMBJP": "PMBJP",
+          "SAVINGS": "बचत",
+          "DOSAGE CARD": "खुराक कार्ड",
+          "VERIFIED LINE": "सत्यापित पंक्ति",
+          "GENERIC": "जेनेरिक",
+          "Generic": "जेनेरिक",
+          "JAN AUSHADHI": "जन औषधि",
+          "Jan Aushadhi": "जन औषधि",
+          "SUN/MOON CARD": "सुबह/रात कार्ड",
+          "Sun/Moon Card": "सुबह/रात कार्ड",
+          "Verified Line": "सत्यापित पंक्ति",
+          "REQUIRES_PHARMACIST_VERIFICATION": "फार्मासिस्ट से पुष्टि आवश्यक",
+          "pending_ngo_review": "NGO समीक्षा लंबित",
+          "verified_by_ngo_doctor": "NGO डॉक्टर द्वारा सत्यापित",
+          "Age 72: Ayushman Vay Vandana INR 5L Universal Cover": "आयु 72: आयुष्मान वय वंदना ₹5 लाख सार्वभौमिक कवर",
+          "Required Scan / Implant Proof Check": "स्कैन / इम्प्लांट प्रमाण जाँच आवश्यक",
+          "Clause 4.1 Doctor Letter + GRO Draft": "खंड 4.1 डॉक्टर पत्र + GRO मसौदा",
+          "Spoken DPDP Act 2023 Consent Verified (uncheck to test HTTP 403 block)": "DPDP अधिनियम 2023 की स्पष्ट सहमति सत्यापित (HTTP 403 जाँचने के लिए हटाएँ)",
+          "🤝 Consent: Auto-Link NGO": "🤝 सहमति: NGO से जोड़ें",
+          " to route a DPDP-masked packet here.": " ताकि DPDP-मास्क किया पैकेट यहाँ भेजा जा सके।",
+          "No cases in this queue. Audit a bill on the left and click": "इस कतार में कोई केस नहीं है। बाईं ओर बिल जाँचें और क्लिक करें",
+          "No verified medicine matches.": "दवा का कोई सत्यापित मिलान नहीं मिला।",
+          "OCR Confidence Gate (< 0.75):": "OCR विश्वास सीमा (< 0.75):",
+          "In-Memory Only (Zero Disk Save) • Mode:": "केवल मेमोरी में (डिस्क पर सेव नहीं) • मोड:",
+          "Audit Time:": "जाँच समय:",
+          "✓ Copied!": "✓ कॉपी हुआ!",
+          "Analyzing...": "जाँच हो रही है...",
+          "Searching...": "खोज रहे हैं...",
+          "Scanning...": "स्कैन हो रहा है...",
+          "Voice error: ": "आवाज़ त्रुटि: ",
+          "Unable to start microphone: ": "माइक्रोफ़ोन शुरू नहीं हो सका: ",
+          "Error: ": "त्रुटि: ",
+          "System:": "सिस्टम:",
+          "You:": "आप:",
+          "Case #": "केस #",
+          "DPDP MASKED": "DPDP मास्क किया गया",
+          "Approve & Verify": "स्वीकृत और सत्यापित करें",
+          "Request Scan Proof": "स्कैन प्रमाण माँगें",
+          "Refer PM-JAY+NGO": "PM-JAY + NGO को भेजें",
+          "🗑️ Right to Erasure": "🗑️ मिटाने का अधिकार",
+        },
+        Telugu: {
+          "SahayataHealth — Multilingual Voice Healthcare Financial Protection": "సహాయత హెల్త్ — బహుభాషా ఆరోగ్య ఆర్థిక సహాయం",
+          "View mode": "వీక్షణ విధానం",
+          "Language selector": "భాష ఎంపిక",
+          "Medical and Insurance Disclaimer": "వైద్య మరియు బీమా నిరాకరణ",
+          "Patient Mobile View": "రోగి మొబైల్ వీక్షణ",
+          "Helpdesk & NGO Dashboard": "హెల్ప్‌డెస్క్ & NGO డ్యాష్‌బోర్డ్",
+          "Split-Screen Demo": "స్ప్లిట్-స్క్రీన్ డెమో",
+          "● Split-Screen Demo": "● స్ప్లిట్-స్క్రీన్ డెమో",
+          "Language:": "భాష:",
+          "Multilingual Voice-First Medical Debt Protection, PM-JAY Audit & Jan Aushadhi Savings": "బహుభాషా వాయిస్ సహాయం, PM-JAY బిల్లు తనిఖీ & జన్ ఔషధి ఆదా",
+          "Non-Advisory Medical & Insurance Disclaimer:": "వైద్య మరియు బీమా సమాచారం (సలహా కాదు):",
+          "SahayataHealth provides informational price benchmarks (Ayushman Bharat PM-JAY, Vay Vandana 70+, & Jan Aushadhi) and IRDAI 2024 TPA checklists only. It never diagnoses or prescribes; emergencies route to 108/ER and blurred OCR lines require pharmacist verification.": "సహాయత హెల్త్ ఆయుష్మాన్ భారత్ PM-JAY, వయ వందన 70+, జన్ ఔషధి ధరల సమాచారం మరియు IRDAI 2024 TPA తనిఖీ జాబితాలను మాత్రమే అందిస్తుంది. ఇది వ్యాధి నిర్ధారణ లేదా మందుల సూచన ఇవ్వదు. అత్యవసర పరిస్థితుల్లో 108/ఎమర్జెన్సీ విభాగాన్ని సంప్రదించండి; అస్పష్ట OCR పంక్తులను ఫార్మసిస్ట్‌తో నిర్ధారించండి.",
+          "Live Voice Assistant (16kHz PCM)": "లైవ్ వాయిస్ సహాయకుడు (16kHz PCM)",
+          "Speak in Telugu, Hindi, Kannada, or English. Start speaking mid-sentence for instant barge-in cutoff.": "తెలుగు, హిందీ, కన్నడ లేదా ఆంగ్లంలో మాట్లాడండి. సహాయకుడు మాట్లాడుతుండగా మాట్లాడి వెంటనే ఆపవచ్చు.",
+          "Idle": "నిష్క్రియం",
+          "Connecting...": "కనెక్ట్ అవుతోంది...",
+          "Listening...": "వింటోంది...",
+          "Speaking...": "మాట్లాడుతోంది...",
+          "Interrupted / Barge-In!": "మధ్యలో ఆపబడింది!",
+          "🎙️ Start Mic": "🎙️ మైక్రోఫోన్ ప్రారంభించండి",
+          "⏹️ Stop Mic": "⏹️ మైక్రోఫోన్ ఆపండి",
+          "✋ Interrupt / Barge-In": "✋ మధ్యలో ఆపండి",
+          "16kHz Microphone Audio Stream Level": "16kHz మైక్రోఫోన్ ఆడియో స్థాయి",
+          "16kHz PCM: Idle": "16kHz PCM: నిష్క్రియం",
+          "Live Telemetry (Voice TTFT • Audit • Barge-In)": "లైవ్ వివరాలు (వాయిస్ ఆలస్యం • తనిఖీ • మధ్యలో ఆపడం)",
+          "Response Latency: --- ms": "స్పందన ఆలస్యం: --- ms",
+          "Audit: -- s": "తనిఖీ: -- సెకన్లు",
+          "WebSocket: Disconnected": "WebSocket: డిస్‌కనెక్ట్ అయింది",
+          "Barge-In: READY (0)": "మధ్యలో ఆపడం: సిద్ధం (0)",
+          "Try asking:": "ఇవి అడిగి చూడండి:",
+          "Click": "క్లిక్ చేయండి",
+          "Start Mic": "మైక్రోఫోన్ ప్రారంభించండి",
+          "to open the Gemini Live voice session on": "Gemini Live వాయిస్ సెషన్ ప్రారంభించడానికి",
+          "\"Cataract PM-JAY rate?\"": "\"క్యాటరాక్ట్ PM-JAY రేటు?\"",
+          "Agent Activity Log": "ఏజెంట్ కార్యకలాపాల లాగ్",
+          "0 tool calls": "0 టూల్ కాల్స్",
+          "Waiting for live agent tool calls (": "లైవ్ ఏజెంట్ టూల్ కాల్స్ కోసం వేచి ఉంది...",
+          "Quick Healthcare Audit Tools": "త్వరిత ఆరోగ్య తనిఖీ సాధనాలు",
+          "🏥 Check Surgery Bill / TPA Rejection": "🏥 శస్త్రచికిత్స బిల్లు / TPA తిరస్కరణ తనిఖీ",
+          "💊 Find Jan Aushadhi Generic": "💊 జన్ ఔషధి ప్రత్యామ్నాయం కనుగొనండి",
+          "📷 Scan / Specimen OCR Gate": "📷 స్కాన్ / నమూనా OCR భద్రత తనిఖీ",
+          "Paste hospital quote, patient age, procedure, or TPA denial:": "ఆసుపత్రి అంచనా, రోగి వయస్సు, చికిత్స లేదా TPA తిరస్కరణను నమోదు చేయండి:",
+          "e.g., Age 72, ₹1,20,000 Cataract Surgery / Angioplasty quote...": "ఉదా. వయస్సు 72, ₹1,20,000 క్యాటరాక్ట్ శస్త్రచికిత్స / యాంజియోప్లాస్టీ అంచనా...",
+          "Patient city": "రోగి నగరం",
+          "City (e.g. Bengaluru, Hyderabad)": "నగరం (ఉదా. బెంగళూరు, హైదరాబాద్)",
+          "Patient age": "రోగి వయస్సు",
+          "Patient Age (auto-detected if in text)": "రోగి వయస్సు (పాఠ్యం నుండి గుర్తించబడుతుంది)",
+          "Analyze Bill & Cashless Rescue": "బిల్లును తనిఖీ చేసి క్యాష్‌లెస్ సహాయం పొందండి",
+          "Load ₹1,20,000 Cataract/Angioplasty + 72yr + Aadhaar": "₹1,20,000 బిల్లు + వయస్సు 72 + ఆధార్ నమూనా నింపండి",
+          "Load Case #SH-8841 (₹1.45L Cholecystectomy, Age 72)": "కేసు #SH-8841 నమూనా నింపండి (పిత్తాశయ శస్త్రచికిత్స, వయస్సు 72)",
+          "Enter branded medicine(s), dosage, or prescription text:": "బ్రాండెడ్ మందులు, మోతాదు లేదా ప్రిస్క్రిప్షన్ పాఠ్యాన్ని నమోదు చేయండి:",
+          "e.g., Augmentin 625, Pan-D (1-0-1)": "ఉదా. Augmentin 625, Pan-D (1-0-1)",
+          "Find Jan Aushadhi + Kendras": "జన్ ఔషధి ప్రత్యామ్నాయాలు మరియు కేంద్రాలు కనుగొనండి",
+          "Load Augmentin 625 + Pan-D Sample": "Augmentin 625 + Pan-D నమూనా నింపండి",
+          "Load Galvus Met 50/500 + Glycomet GP 1": "Galvus Met 50/500 + Glycomet GP 1 నమూనా నింపండి",
+          "Upload Prescription / Quote / TPA Image (in-memory only, zero disk save) or test Specimen OCR:": "ప్రిస్క్రిప్షన్ / బిల్లు / TPA చిత్రాన్ని అప్‌లోడ్ చేయండి (మెమరీలో మాత్రమే) లేదా నమూనా OCR పరీక్షించండి:",
+          "Specimen OCR lines (optional):": "నమూనా OCR పంక్తులు (ఐచ్ఛికం):",
+          "Optional specimen OCR lines (e.g. Augmentin 625 1-0-1 [conf:0.94])": "ఐచ్ఛిక OCR పంక్తులు (ఉదా. Augmentin 625 1-0-1 [conf:0.94])",
+          "Run In-Memory OCR & Safety Gate": "మెమరీలో OCR మరియు భద్రత తనిఖీ నడపండి",
+          "Load Specimen with Blurry Line (< 0.75 Gate)": "అస్పష్ట పంక్తి ఉన్న నమూనా నింపండి (< 0.75 పరిమితి)",
+          "Live Helpdesk & NGO Dashboard": "లైవ్ హెల్ప్‌డెస్క్ & NGO డ్యాష్‌బోర్డ్",
+          "DPDP-masked cases • Live 3s sync • 1-Click Doctor Audit": "DPDP మాస్క్ చేసిన కేసులు • 3 సెకన్లకు నవీకరణ • ఒక క్లిక్ వైద్య తనిఖీ",
+          "↻ Sync": "↻ నవీకరించండి",
+          "↺ Demo Cases": "↺ డెమో కేసులు",
+          "NGO queue filters": "NGO క్యూ ఫిల్టర్లు",
+          "NGO Doctor Queue": "NGO వైద్యుల క్యూ",
+          "Ayushman Desk": "ఆయుష్మాన్ డెస్క్",
+          "Cashless & NGO": "క్యాష్‌లెస్ & NGO",
+          "Benchmark Summary:": "బెంచ్‌మార్క్ సారాంశం:",
+          "TPA Decoding:": "TPA తిరస్కరణ వివరాలు:",
+          "IRDAI 2024 Cashless Rescue:": "IRDAI 2024 క్యాష్‌లెస్ సహాయం:",
+          "Compared Quote": "పోల్చిన అంచనా",
+          "Variance vs PM-JAY": "PM-JAYతో వ్యత్యాసం",
+          "📄 Treating Doctor Necessity Letter & GRO Appeal Drafts": "📄 వైద్యుడి అవసర ధృవీకరణ పత్రం & GRO అప్పీల్",
+          "📋 Copy Doctor Letter": "📋 వైద్యుడి లేఖను కాపీ చేయండి",
+          "📋 Copy GRO Appeal": "📋 GRO అప్పీల్ కాపీ చేయండి",
+          "🖨️ Print Letters": "🖨️ లేఖలను ముద్రించండి",
+          "Branded Total": "బ్రాండెడ్ మొత్తం",
+          "Jan Aushadhi Total": "జన్ ఔషధి మొత్తం",
+          "Instant Savings": "తక్షణ ఆదా",
+          "BRAND": "బ్రాండ్",
+          "Brand": "బ్రాండ్",
+          "Generic Molecule": "జెనరిక్ పదార్థం",
+          "Savings": "ఆదా",
+          "Dosage Card": "మోతాదు కార్డు",
+          "Nearest Jan Aushadhi Kendras:": "సమీపంలోని జన్ ఔషధి కేంద్రాలు:",
+          "GENERIC MOLECULE": "జెనరిక్ పదార్థం",
+          "MRP": "గరిష్ఠ చిల్లర ధర",
+          "PMBJP": "PMBJP",
+          "SAVINGS": "ఆదా",
+          "DOSAGE CARD": "మోతాదు కార్డు",
+          "VERIFIED LINE": "ధృవీకరించిన పంక్తి",
+          "GENERIC": "జెనరిక్",
+          "Generic": "జెనరిక్",
+          "JAN AUSHADHI": "జన్ ఔషధి",
+          "Jan Aushadhi": "జన్ ఔషధి",
+          "SUN/MOON CARD": "ఉదయం/రాత్రి కార్డు",
+          "Sun/Moon Card": "ఉదయం/రాత్రి కార్డు",
+          "Verified Line": "ధృవీకరించిన పంక్తి",
+          "REQUIRES_PHARMACIST_VERIFICATION": "ఫార్మసిస్ట్ నిర్ధారణ అవసరం",
+          "pending_ngo_review": "NGO సమీక్ష పెండింగ్‌లో ఉంది",
+          "verified_by_ngo_doctor": "NGO వైద్యుడు ధృవీకరించారు",
+          "Age 72: Ayushman Vay Vandana INR 5L Universal Cover": "వయస్సు 72: ఆయుష్మాన్ వయ వందన ₹5 లక్షల సార్వత్రిక కవర్",
+          "Required Scan / Implant Proof Check": "స్కాన్ / ఇంప్లాంట్ ఆధారం తనిఖీ అవసరం",
+          "Clause 4.1 Doctor Letter + GRO Draft": "క్లాజ్ 4.1 వైద్య లేఖ + GRO ముసాయిదా",
+          "🤝 Consent: Auto-Link NGO": "🤝 సమ్మతి: NGOకు ఆటో-లింక్",
+          " to route a DPDP-masked packet here.": " DPDP మాస్క్ చేసిన ప్యాకెట్‌ను ఇక్కడికి పంపడానికి.",
+          "No cases in this queue. Audit a bill on the left and click": "ఈ క్యూలో కేసులు లేవు. ఎడమవైపు బిల్లును తనిఖీ చేసి క్లిక్ చేయండి",
+          "No verified medicine matches.": "ధృవీకరించిన మందుల సరిపోలికలు లేవు.",
+          "OCR Confidence Gate (< 0.75):": "OCR నమ్మక పరిమితి (< 0.75):",
+          "In-Memory Only (Zero Disk Save) • Mode:": "మెమరీలో మాత్రమే (డిస్క్‌లో సేవ్ కాదు) • విధానం:",
+          "Audit Time:": "తనిఖీ సమయం:",
+          "Spoken DPDP Act 2023 Consent Verified (uncheck to test HTTP 403 block)": "DPDP చట్టం 2023 స్పష్టమైన సమ్మతి ధృవీకరించబడింది (HTTP 403 పరీక్షకు ఎంపిక తీసేయండి)",
+          "✓ Copied!": "✓ కాపీ అయింది!",
+          "Analyzing...": "తనిఖీ చేస్తోంది...",
+          "Searching...": "వెతుకుతోంది...",
+          "Scanning...": "స్కాన్ చేస్తోంది...",
+          "Voice error: ": "వాయిస్ లోపం: ",
+          "Unable to start microphone: ": "మైక్రోఫోన్ ప్రారంభం కాలేదు: ",
+          "Error: ": "లోపం: ",
+          "System:": "సిస్టమ్:",
+          "You:": "మీరు:",
+          "DPDP MASKED": "DPDP మాస్క్ చేయబడింది",
+          "Approve & Verify": "ఆమోదించి ధృవీకరించండి",
+          "Request Scan Proof": "స్కాన్ ఆధారం కోరండి",
+          "Refer PM-JAY+NGO": "PM-JAY + NGOకు పంపండి",
+          "🗑️ Right to Erasure": "🗑️ తొలగించే హక్కు",
+        },
+        Kannada: {
+          "SahayataHealth — Multilingual Voice Healthcare Financial Protection": "ಸಹಾಯತ ಹೆಲ್ತ್ — ಬಹುಭಾಷಾ ಆರೋಗ್ಯ ಆರ್ಥಿಕ ನೆರವು",
+          "View mode": "ವೀಕ್ಷಣೆ ವಿಧಾನ",
+          "Language selector": "ಭಾಷೆ ಆಯ್ಕೆ",
+          "Medical and Insurance Disclaimer": "ವೈದ್ಯಕೀಯ ಮತ್ತು ವಿಮಾ ನಿರಾಕರಣೆ",
+          "Patient Mobile View": "ರೋಗಿ ಮೊಬೈಲ್ ವೀಕ್ಷಣೆ",
+          "Helpdesk & NGO Dashboard": "ಸಹಾಯವಾಣಿ ಮತ್ತು NGO ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+          "Split-Screen Demo": "ಸ್ಪ್ಲಿಟ್-ಸ್ಕ್ರೀನ್ ಡೆಮೋ",
+          "● Split-Screen Demo": "● ಸ್ಪ್ಲಿಟ್-ಸ್ಕ್ರೀನ್ ಡೆಮೋ",
+          "Language:": "ಭಾಷೆ:",
+          "Multilingual Voice-First Medical Debt Protection, PM-JAY Audit & Jan Aushadhi Savings": "ಬಹುಭಾಷಾ ಧ್ವನಿ ಸಹಾಯ, PM-JAY ಬಿಲ್ ಪರಿಶೀಲನೆ ಮತ್ತು ಜನೌಷಧಿ ಉಳಿತಾಯ",
+          "Non-Advisory Medical & Insurance Disclaimer:": "ವೈದ್ಯಕೀಯ ಮತ್ತು ವಿಮಾ ಮಾಹಿತಿ (ಸಲಹೆಯಲ್ಲ):",
+          "SahayataHealth provides informational price benchmarks (Ayushman Bharat PM-JAY, Vay Vandana 70+, & Jan Aushadhi) and IRDAI 2024 TPA checklists only. It never diagnoses or prescribes; emergencies route to 108/ER and blurred OCR lines require pharmacist verification.": "ಸಹಾಯತ ಹೆಲ್ತ್ ಆಯುಷ್ಮಾನ್ ಭಾರತ್ PM-JAY, ವಯ ವಂದನಾ 70+, ಜನೌಷಧಿ ದರಗಳ ಮಾಹಿತಿ ಮತ್ತು IRDAI 2024 TPA ಪರಿಶೀಲನಾ ಪಟ್ಟಿಗಳನ್ನು ಮಾತ್ರ ಒದಗಿಸುತ್ತದೆ. ಇದು ರೋಗನಿರ್ಣಯ ಅಥವಾ ಔಷಧ ಸೂಚನೆ ನೀಡುವುದಿಲ್ಲ. ತುರ್ತು ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ 108/ತುರ್ತು ಚಿಕಿತ್ಸಾ ವಿಭಾಗವನ್ನು ಸಂಪರ್ಕಿಸಿ; ಮಸುಕಾದ OCR ಸಾಲುಗಳನ್ನು ಔಷಧಿಕಾರರಿಂದ ಪರಿಶೀಲಿಸಿ.",
+          "Live Voice Assistant (16kHz PCM)": "ಲೈವ್ ಧ್ವನಿ ಸಹಾಯಕ (16kHz PCM)",
+          "Speak in Telugu, Hindi, Kannada, or English. Start speaking mid-sentence for instant barge-in cutoff.": "ತೆಲುಗು, ಹಿಂದಿ, ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತನಾಡಿ. ಸಹಾಯಕ ಮಾತನಾಡುವಾಗಲೇ ಮಾತನಾಡಿ ಅದನ್ನು ತಕ್ಷಣ ನಿಲ್ಲಿಸಬಹುದು.",
+          "Idle": "ನಿಷ್ಕ್ರಿಯ",
+          "Connecting...": "ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ...",
+          "Listening...": "ಆಲಿಸಲಾಗುತ್ತಿದೆ...",
+          "Speaking...": "ಮಾತನಾಡುತ್ತಿದೆ...",
+          "Interrupted / Barge-In!": "ಮಧ್ಯೆ ನಿಲ್ಲಿಸಲಾಗಿದೆ!",
+          "🎙️ Start Mic": "🎙️ ಮೈಕ್ರೊಫೋನ್ ಪ್ರಾರಂಭಿಸಿ",
+          "⏹️ Stop Mic": "⏹️ ಮೈಕ್ರೊಫೋನ್ ನಿಲ್ಲಿಸಿ",
+          "✋ Interrupt / Barge-In": "✋ ಮಧ್ಯೆ ನಿಲ್ಲಿಸಿ",
+          "16kHz Microphone Audio Stream Level": "16kHz ಮೈಕ್ರೊಫೋನ್ ಧ್ವನಿ ಮಟ್ಟ",
+          "16kHz PCM: Idle": "16kHz PCM: ನಿಷ್ಕ್ರಿಯ",
+          "Live Telemetry (Voice TTFT • Audit • Barge-In)": "ಲೈವ್ ಮಾಹಿತಿ (ಧ್ವನಿ ವಿಳಂಬ • ಪರಿಶೀಲನೆ • ಮಧ್ಯೆ ನಿಲ್ಲಿಸುವಿಕೆ)",
+          "Response Latency: --- ms": "ಪ್ರತಿಕ್ರಿಯೆ ವಿಳಂಬ: --- ms",
+          "Audit: -- s": "ಪರಿಶೀಲನೆ: -- ಸೆಕೆಂಡು",
+          "WebSocket: Disconnected": "WebSocket: ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ",
+          "Barge-In: READY (0)": "ಮಧ್ಯೆ ನಿಲ್ಲಿಸುವಿಕೆ: ಸಿದ್ಧ (0)",
+          "Try asking:": "ಇದನ್ನು ಕೇಳಿ:",
+          "Click": "ಕ್ಲಿಕ್ ಮಾಡಿ",
+          "Start Mic": "ಮೈಕ್ರೊಫೋನ್ ಪ್ರಾರಂಭಿಸಿ",
+          "to open the Gemini Live voice session on": "Gemini Live ಧ್ವನಿ ಸೆಷನ್ ಪ್ರಾರಂಭಿಸಲು",
+          "\"Cataract PM-JAY rate?\"": "\"ಕಣ್ಣಿನ ಪೊರೆ PM-JAY ದರ?\"",
+          "Agent Activity Log": "ಏಜೆಂಟ್ ಚಟುವಟಿಕೆ ದಾಖಲೆ",
+          "0 tool calls": "0 ಟೂಲ್ ಕರೆಗಳು",
+          "Waiting for live agent tool calls (": "ಲೈವ್ ಏಜೆಂಟ್ ಟೂಲ್ ಕರೆಗಳಿಗಾಗಿ ಕಾಯುತ್ತಿದೆ...",
+          "Quick Healthcare Audit Tools": "ತ್ವರಿತ ಆರೋಗ್ಯ ಪರಿಶೀಲನಾ ಸಾಧನಗಳು",
+          "🏥 Check Surgery Bill / TPA Rejection": "🏥 ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ಬಿಲ್ / TPA ನಿರಾಕರಣೆ ಪರಿಶೀಲಿಸಿ",
+          "💊 Find Jan Aushadhi Generic": "💊 ಜನೌಷಧಿ ಪರ್ಯಾಯ ಹುಡುಕಿ",
+          "📷 Scan / Specimen OCR Gate": "📷 ಸ್ಕ್ಯಾನ್ / ಮಾದರಿ OCR ಸುರಕ್ಷತಾ ಪರಿಶೀಲನೆ",
+          "Paste hospital quote, patient age, procedure, or TPA denial:": "ಆಸ್ಪತ್ರೆಯ ಅಂದಾಜು, ರೋಗಿಯ ವಯಸ್ಸು, ಚಿಕಿತ್ಸೆ ಅಥವಾ TPA ನಿರಾಕರಣೆಯನ್ನು ನಮೂದಿಸಿ:",
+          "e.g., Age 72, ₹1,20,000 Cataract Surgery / Angioplasty quote...": "ಉದಾ. ವಯಸ್ಸು 72, ₹1,20,000 ಕಣ್ಣಿನ ಪೊರೆ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ / ಆಂಜಿಯೋಪ್ಲಾಸ್ಟಿ ಅಂದಾಜು...",
+          "Patient city": "ರೋಗಿಯ ನಗರ",
+          "City (e.g. Bengaluru, Hyderabad)": "ನಗರ (ಉದಾ. ಬೆಂಗಳೂರು, ಹೈದರಾಬಾದ್)",
+          "Patient age": "ರೋಗಿಯ ವಯಸ್ಸು",
+          "Patient Age (auto-detected if in text)": "ರೋಗಿಯ ವಯಸ್ಸು (ಪಠ್ಯದಿಂದ ಗುರುತಿಸಲಾಗುತ್ತದೆ)",
+          "Analyze Bill & Cashless Rescue": "ಬಿಲ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಕ್ಯಾಶ್‌ಲೆಸ್ ನೆರವು ಪಡೆಯಿರಿ",
+          "Load ₹1,20,000 Cataract/Angioplasty + 72yr + Aadhaar": "₹1,20,000 ಬಿಲ್ + ವಯಸ್ಸು 72 + ಆಧಾರ್ ಮಾದರಿ ತುಂಬಿಸಿ",
+          "Load Case #SH-8841 (₹1.45L Cholecystectomy, Age 72)": "ಕೇಸ್ #SH-8841 ಮಾದರಿ ತುಂಬಿಸಿ (ಪಿತ್ತಕೋಶ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ, ವಯಸ್ಸು 72)",
+          "Enter branded medicine(s), dosage, or prescription text:": "ಬ್ರಾಂಡೆಡ್ ಔಷಧಿ, ಪ್ರಮಾಣ ಅಥವಾ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಪಠ್ಯ ನಮೂದಿಸಿ:",
+          "e.g., Augmentin 625, Pan-D (1-0-1)": "ಉದಾ. Augmentin 625, Pan-D (1-0-1)",
+          "Find Jan Aushadhi + Kendras": "ಜನೌಷಧಿ ಪರ್ಯಾಯಗಳು ಮತ್ತು ಕೇಂದ್ರಗಳನ್ನು ಹುಡುಕಿ",
+          "Load Augmentin 625 + Pan-D Sample": "Augmentin 625 + Pan-D ಮಾದರಿ ತುಂಬಿಸಿ",
+          "Load Galvus Met 50/500 + Glycomet GP 1": "Galvus Met 50/500 + Glycomet GP 1 ಮಾದರಿ ತುಂಬಿಸಿ",
+          "Upload Prescription / Quote / TPA Image (in-memory only, zero disk save) or test Specimen OCR:": "ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ / ಬಿಲ್ / TPA ಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ (ಮೆಮೊರಿಯಲ್ಲಿ ಮಾತ್ರ) ಅಥವಾ ಮಾದರಿ OCR ಪರೀಕ್ಷಿಸಿ:",
+          "Specimen OCR lines (optional):": "ಮಾದರಿ OCR ಸಾಲುಗಳು (ಐಚ್ಛಿಕ):",
+          "Optional specimen OCR lines (e.g. Augmentin 625 1-0-1 [conf:0.94])": "ಐಚ್ಛಿಕ OCR ಸಾಲುಗಳು (ಉದಾ. Augmentin 625 1-0-1 [conf:0.94])",
+          "Run In-Memory OCR & Safety Gate": "ಮೆಮೊರಿಯಲ್ಲೇ OCR ಮತ್ತು ಸುರಕ್ಷತಾ ಪರಿಶೀಲನೆ ನಡೆಸಿ",
+          "Load Specimen with Blurry Line (< 0.75 Gate)": "ಮಸುಕಾದ ಸಾಲಿನ ಮಾದರಿ ತುಂಬಿಸಿ (< 0.75 ಮಿತಿ)",
+          "Live Helpdesk & NGO Dashboard": "ಲೈವ್ ಸಹಾಯವಾಣಿ ಮತ್ತು NGO ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+          "DPDP-masked cases • Live 3s sync • 1-Click Doctor Audit": "DPDP ಮರೆಮಾಡಿದ ಪ್ರಕರಣಗಳು • 3 ಸೆಕೆಂಡಿಗೆ ನವೀಕರಣ • ಒಂದೇ ಕ್ಲಿಕ್ ವೈದ್ಯರ ಪರಿಶೀಲನೆ",
+          "↻ Sync": "↻ ನವೀಕರಿಸಿ",
+          "↺ Demo Cases": "↺ ಡೆಮೊ ಪ್ರಕರಣಗಳು",
+          "NGO queue filters": "NGO ಸರದಿ ಫಿಲ್ಟರ್‌ಗಳು",
+          "NGO Doctor Queue": "NGO ವೈದ್ಯರ ಸರದಿ",
+          "Ayushman Desk": "ಆಯುಷ್ಮಾನ್ ವಿಭಾಗ",
+          "Cashless & NGO": "ಕ್ಯಾಶ್‌ಲೆಸ್ ಮತ್ತು NGO",
+          "Benchmark Summary:": "ಮಾನದಂಡ ಸಾರಾಂಶ:",
+          "TPA Decoding:": "TPA ನಿರಾಕರಣೆ ವಿವರ:",
+          "IRDAI 2024 Cashless Rescue:": "IRDAI 2024 ಕ್ಯಾಶ್‌ಲೆಸ್ ನೆರವು:",
+          "Compared Quote": "ಹೋಲಿಸಿದ ಅಂದಾಜು",
+          "Variance vs PM-JAY": "PM-JAYಗೆ ಹೋಲಿಸಿದ ವ್ಯತ್ಯಾಸ",
+          "📄 Treating Doctor Necessity Letter & GRO Appeal Drafts": "📄 ವೈದ್ಯರ ಅಗತ್ಯ ಪ್ರಮಾಣಪತ್ರ ಮತ್ತು GRO ಮೇಲ್ಮನವಿ",
+          "📋 Copy Doctor Letter": "📋 ವೈದ್ಯರ ಪತ್ರ ನಕಲಿಸಿ",
+          "📋 Copy GRO Appeal": "📋 GRO ಮೇಲ್ಮನವಿ ನಕಲಿಸಿ",
+          "🖨️ Print Letters": "🖨️ ಪತ್ರಗಳನ್ನು ಮುದ್ರಿಸಿ",
+          "Branded Total": "ಬ್ರಾಂಡೆಡ್ ಒಟ್ಟು",
+          "Jan Aushadhi Total": "ಜನೌಷಧಿ ಒಟ್ಟು",
+          "Instant Savings": "ತಕ್ಷಣದ ಉಳಿತಾಯ",
+          "BRAND": "ಬ್ರಾಂಡ್",
+          "Brand": "ಬ್ರಾಂಡ್",
+          "Generic Molecule": "ಜೆನರಿಕ್ ಘಟಕ",
+          "Savings": "ಉಳಿತಾಯ",
+          "Dosage Card": "ಔಷಧಿ ಪ್ರಮಾಣ ಕಾರ್ಡ್",
+          "Nearest Jan Aushadhi Kendras:": "ಹತ್ತಿರದ ಜನೌಷಧಿ ಕೇಂದ್ರಗಳು:",
+          "GENERIC MOLECULE": "ಜೆನರಿಕ್ ಘಟಕ",
+          "MRP": "ಗರಿಷ್ಠ ಚಿಲ್ಲರೆ ಬೆಲೆ",
+          "PMBJP": "PMBJP",
+          "SAVINGS": "ಉಳಿತಾಯ",
+          "DOSAGE CARD": "ಔಷಧಿ ಪ್ರಮಾಣ ಕಾರ್ಡ್",
+          "VERIFIED LINE": "ಪರಿಶೀಲಿಸಿದ ಸಾಲು",
+          "GENERIC": "ಜೆನರಿಕ್",
+          "Generic": "ಜೆನರಿಕ್",
+          "JAN AUSHADHI": "ಜನೌಷಧಿ",
+          "Jan Aushadhi": "ಜನೌಷಧಿ",
+          "SUN/MOON CARD": "ಬೆಳಗ್ಗೆ/ರಾತ್ರಿ ಕಾರ್ಡ್",
+          "Sun/Moon Card": "ಬೆಳಗ್ಗೆ/ರಾತ್ರಿ ಕಾರ್ಡ್",
+          "Verified Line": "ಪರಿಶೀಲಿಸಿದ ಸಾಲು",
+          "REQUIRES_PHARMACIST_VERIFICATION": "ಔಷಧಿಕಾರರ ದೃಢೀಕರಣ ಅಗತ್ಯ",
+          "pending_ngo_review": "NGO ಪರಿಶೀಲನೆ ಬಾಕಿಯಿದೆ",
+          "verified_by_ngo_doctor": "NGO ವೈದ್ಯರಿಂದ ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+          "Age 72: Ayushman Vay Vandana INR 5L Universal Cover": "ವಯಸ್ಸು 72: ಆಯುಷ್ಮಾನ್ ವಯ ವಂದನಾ ₹5 ಲಕ್ಷ ಸಾರ್ವತ್ರಿಕ ಕವರ್",
+          "Required Scan / Implant Proof Check": "ಸ್ಕ್ಯಾನ್ / ಇಂಪ್ಲಾಂಟ್ ಸಾಕ್ಷಿ ಪರಿಶೀಲನೆ ಅಗತ್ಯ",
+          "Clause 4.1 Doctor Letter + GRO Draft": "ಕ್ಲಾಸ್ 4.1 ವೈದ್ಯರ ಪತ್ರ + GRO ಕರಡು",
+          "🤝 Consent: Auto-Link NGO": "🤝 ಒಪ್ಪಿಗೆ: NGOಗೆ ಸ್ವಯಂ-ಲಿಂಕ್",
+          " to route a DPDP-masked packet here.": " DPDP ಮರೆಮಾಡಿದ ಪ್ಯಾಕೆಟ್ ಅನ್ನು ಇಲ್ಲಿಗೆ ಕಳುಹಿಸಲು.",
+          "No cases in this queue. Audit a bill on the left and click": "ಈ ಸರದಿಯಲ್ಲಿ ಪ್ರಕರಣಗಳಿಲ್ಲ. ಎಡಭಾಗದ ಬಿಲ್ ಪರಿಶೀಲಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ",
+          "No verified medicine matches.": "ಪರಿಶೀಲಿಸಿದ ಔಷಧ ಹೊಂದಾಣಿಕೆಗಳಿಲ್ಲ.",
+          "OCR Confidence Gate (< 0.75):": "OCR ವಿಶ್ವಾಸ ಮಿತಿ (< 0.75):",
+          "In-Memory Only (Zero Disk Save) • Mode:": "ಮೆಮೊರಿಯಲ್ಲಿ ಮಾತ್ರ (ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಉಳಿಸುವುದಿಲ್ಲ) • ವಿಧಾನ:",
+          "Audit Time:": "ಪರಿಶೀಲನೆ ಸಮಯ:",
+          "Spoken DPDP Act 2023 Consent Verified (uncheck to test HTTP 403 block)": "DPDP ಕಾಯಿದೆ 2023 ಸ್ಪಷ್ಟ ಒಪ್ಪಿಗೆ ಪರಿಶೀಲಿಸಲಾಗಿದೆ (HTTP 403 ಪರೀಕ್ಷಿಸಲು ಗುರುತು ತೆಗೆಯಿರಿ)",
+          "✓ Copied!": "✓ ನಕಲಿಸಲಾಗಿದೆ!",
+          "Analyzing...": "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
+          "Searching...": "ಹುಡುಕಲಾಗುತ್ತಿದೆ...",
+          "Scanning...": "ಸ್ಕ್ಯಾನ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+          "Voice error: ": "ಧ್ವನಿ ದೋಷ: ",
+          "Unable to start microphone: ": "ಮೈಕ್ರೊಫೋನ್ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: ",
+          "Error: ": "ದೋಷ: ",
+          "System:": "ವ್ಯವಸ್ಥೆ:",
+          "You:": "ನೀವು:",
+          "DPDP MASKED": "DPDP ಮರೆಮಾಡಲಾಗಿದೆ",
+          "Approve & Verify": "ಅನುಮೋದಿಸಿ ಮತ್ತು ಪರಿಶೀಲಿಸಿ",
+          "Request Scan Proof": "ಸ್ಕ್ಯಾನ್ ಸಾಕ್ಷಿ ಕೇಳಿ",
+          "Refer PM-JAY+NGO": "PM-JAY + NGOಗೆ ಕಳುಹಿಸಿ",
+          "🗑️ Right to Erasure": "🗑️ ಅಳಿಸುವ ಹಕ್ಕು",
+        },
+      };
+      const sourceText = new WeakMap();
+      const sourceAttributes = new WeakMap();
+      const DYNAMIC_UI_PREFIXES = {
+        Hindi: {
+          "Response Latency:": "जवाब की देरी:",
+          "Audit:": "जाँच:",
+          "WebSocket:": "WebSocket:",
+          "Barge-In:": "बीच में रोकना:",
+          "16kHz PCM:": "16kHz PCM:",
+          "Agent called:": "एजेंट ने कॉल किया:",
+          "Preferred voice language set to ": "आवाज़ की भाषा चुनी गई: ",
+          "Error:": "त्रुटि:",
+          "Assistant error:": "सहायक त्रुटि:",
+          "Synced Case #": "केस NGO से जोड़ा गया #",
+          "Matched Partner:": "मिलान किया गया NGO भागीदार:",
+          "✅ In-Memory Only (Zero Disk Save) • Mode:": "✅ केवल मेमोरी में (डिस्क पर सेव नहीं) • मोड:",
+          "• Audit Time:": "• जाँच समय:",
+        },
+        Telugu: {
+          "Response Latency:": "స్పందన ఆలస్యం:",
+          "Audit:": "తనిఖీ:",
+          "WebSocket:": "WebSocket:",
+          "Barge-In:": "మధ్యలో ఆపడం:",
+          "16kHz PCM:": "16kHz PCM:",
+          "Agent called:": "ఏజెంట్ కాల్ చేసింది:",
+          "Preferred voice language set to ": "ఎంచుకున్న వాయిస్ భాష: ",
+          "Error:": "లోపం:",
+          "Assistant error:": "సహాయకుడి లోపం:",
+          "Synced Case #": "NGOకు అనుసంధానించిన కేసు #",
+          "Matched Partner:": "సరిపోలిన NGO భాగస్వామి:",
+          "✅ In-Memory Only (Zero Disk Save) • Mode:": "✅ మెమరీలో మాత్రమే (డిస్క్‌లో సేవ్ కాదు) • విధానం:",
+          "• Audit Time:": "• తనిఖీ సమయం:",
+        },
+        Kannada: {
+          "Response Latency:": "ಪ್ರತಿಕ್ರಿಯೆ ವಿಳಂಬ:",
+          "Audit:": "ಪರಿಶೀಲನೆ:",
+          "WebSocket:": "WebSocket:",
+          "Barge-In:": "ಮಧ್ಯೆ ನಿಲ್ಲಿಸುವಿಕೆ:",
+          "16kHz PCM:": "16kHz PCM:",
+          "Agent called:": "ಏಜೆಂಟ್ ಕರೆ ಮಾಡಿದೆ:",
+          "Preferred voice language set to ": "ಆಯ್ಕೆ ಮಾಡಿದ ಧ್ವನಿ ಭಾಷೆ: ",
+          "Error:": "ದೋಷ:",
+          "Assistant error:": "ಸಹಾಯಕ ದೋಷ:",
+          "Synced Case #": "NGOಗೆ ಸಂಪರ್ಕಿಸಿದ ಪ್ರಕರಣ #",
+          "Matched Partner:": "ಹೊಂದಾಣಿಕೆಯ NGO ಪಾಲುದಾರ:",
+          "✅ In-Memory Only (Zero Disk Save) • Mode:": "✅ ಮೆಮೊರಿಯಲ್ಲಿ ಮಾತ್ರ (ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಉಳಿಸುವುದಿಲ್ಲ) • ವಿಧಾನ:",
+          "• Audit Time:": "• ಪರಿಶೀಲನೆ ಸಮಯ:",
+        },
+      };
+
+      function translateUiString(value) {
+        const locale = UI_TRANSLATIONS[selectedLanguage] || {};
+        if (Object.prototype.hasOwnProperty.call(locale, value)) return locale[value];
+
+        const dynamicLabels = DYNAMIC_UI_PREFIXES[selectedLanguage];
+        if (dynamicLabels) {
+          const languagePreference = value.match(
+            /^Preferred voice language set to (English|Hindi|Telugu|Kannada)\.$/
+          );
+          if (languagePreference) {
+            const names = {
+              Hindi: { English: "अंग्रेज़ी", Hindi: "हिंदी", Telugu: "तेलुगु", Kannada: "कन्नड़" },
+              Telugu: { English: "ఆంగ్లం", Hindi: "హిందీ", Telugu: "తెలుగు", Kannada: "కన్నడ" },
+              Kannada: { English: "ಇಂಗ್ಲಿಷ್", Hindi: "ಹಿಂದಿ", Telugu: "ತೆಲುಗು", Kannada: "ಕನ್ನಡ" },
+            }[selectedLanguage];
+            return `${dynamicLabels["Preferred voice language set to "]}${names[languagePreference[1]]}.`;
+          }
+          for (const [prefix, translatedPrefix] of Object.entries(dynamicLabels)) {
+            if (value.startsWith(prefix)) return translatedPrefix + value.slice(prefix.length);
+          }
+          const callCount = value.match(/^(\d+) tool calls?$/);
+          if (callCount) {
+            const count = callCount[1];
+            if (selectedLanguage === "Hindi") return `${count} टूल कॉल`;
+            if (selectedLanguage === "Telugu") return `${count} టూల్ కాల్స్`;
+            return `${count} ಟೂಲ್ ಕರೆಗಳು`;
+          }
+          const discount = value.match(/^([\d.]+)% OFF$/);
+          if (discount) {
+            const percent = discount[1];
+            if (selectedLanguage === "Hindi") return `${percent}% छूट`;
+            if (selectedLanguage === "Telugu") return `${percent}% తగ్గింపు`;
+            return `${percent}% ರಿಯಾಯಿತಿ`;
+          }
+        }
+        return value;
+      }
+
+      function translateUiSubtree(root) {
+        if (!root) return;
+        if (root.nodeType === Node.TEXT_NODE) {
+          if (!sourceText.has(root)) sourceText.set(root, root.nodeValue || "");
+          const original = sourceText.get(root);
+          const trimmed = original.trim();
+          if (trimmed) {
+            const leading = original.match(/^\s*/)[0];
+            const trailing = original.match(/\s*$/)[0];
+            const localized = translateUiString(trimmed);
+            const replacement = `${leading}${localized}${trailing}`;
+            if (root.nodeValue !== replacement) root.nodeValue = replacement;
+          }
+          return;
+        }
+
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let textNode;
+        while ((textNode = walker.nextNode())) translateUiSubtree(textNode);
+
+        const elements = [];
+        if (root.nodeType === Node.ELEMENT_NODE && root.matches("[aria-label], [placeholder], [title]")) {
+          elements.push(root);
+        }
+        if (root.querySelectorAll) {
+          elements.push(...root.querySelectorAll("[aria-label], [placeholder], [title]"));
+        }
+        for (const element of elements) {
+          let originals = sourceAttributes.get(element);
+          if (!originals) {
+            originals = {};
+            sourceAttributes.set(element, originals);
+          }
+          for (const attribute of ["aria-label", "placeholder", "title"]) {
+            const current = element.getAttribute(attribute);
+            if (current === null) continue;
+            if (!Object.prototype.hasOwnProperty.call(originals, attribute)) {
+              originals[attribute] = current;
+            }
+            const localized = translateUiString(originals[attribute]);
+            if (current !== localized) element.setAttribute(attribute, localized);
+          }
+        }
+      }
+
+      function applyUiLanguage() {
+        document.documentElement.lang = HTML_LANGUAGES[selectedLanguage] || "en";
+        document.title = translateUiString(
+          "SahayataHealth — Multilingual Voice Healthcare Financial Protection"
+        );
+        translateUiSubtree(document.body);
+      }
+
+      applyUiLanguage();
+      const uiLanguageObserver = new MutationObserver((mutations) => {
+        for (const mutation of mutations) {
+          if (mutation.type === "characterData") {
+            translateUiSubtree(mutation.target);
+          } else {
+            for (const node of mutation.addedNodes) translateUiSubtree(node);
+          }
+        }
+      });
+      uiLanguageObserver.observe(document.body, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
 
       document.querySelectorAll("[data-view]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -875,6 +1424,7 @@
           btn.classList.add("active");
           btn.setAttribute("aria-pressed", "true");
           selectedLanguage = btn.dataset.lang || "English";
+          applyUiLanguage();
           appendTranscript("System", `Preferred voice language set to ${selectedLanguage}.`);
         });
       });
@@ -904,6 +1454,36 @@
           btn.setAttribute("aria-selected", "true");
           ngoFilter = btn.dataset.filter || "all";
           loadNgoCases();
+        });
+      });
+
+      document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+        const setTabStop = (selectedTab) => {
+          tabs.forEach((tab) => {
+            tab.tabIndex = tab === selectedTab ? 0 : -1;
+          });
+        };
+        setTabStop(tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0]);
+
+        tablist.addEventListener("click", (event) => {
+          const tab = event.target.closest('[role="tab"]');
+          if (tabs.includes(tab)) setTabStop(tab);
+        });
+        tablist.addEventListener("keydown", (event) => {
+          const currentIndex = tabs.indexOf(event.target.closest('[role="tab"]'));
+          if (currentIndex < 0) return;
+
+          let nextIndex;
+          if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+          else if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = tabs.length - 1;
+          else return;
+
+          event.preventDefault();
+          tabs[nextIndex].focus();
+          tabs[nextIndex].click();
         });
       });
 
